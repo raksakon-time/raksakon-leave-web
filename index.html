@@ -739,7 +739,7 @@ function api(fn, args, onOk) {
     return swal({ icon: 'info', title: 'ยังไม่ได้ตั้งค่า API_URL', text: 'ตั้งค่า API_URL ในไฟล์ index.html เป็นลิงก์ Web app (/exec) ก่อนใช้งานจริง' });
   }
   busy(true);
-  rpc(fn, fn === 'login' ? args : [S.token].concat(args)).then(res => {
+  rpc(fn, fn === 'login' || fn === 'ssoLogin' ? args : [S.token].concat(args)).then(res => {
     busy(false);
     if (res && res.success) return onOk(res);
     if (res && res.expired) { swal({ icon: 'warning', title: 'หมดเวลาการใช้งาน', text: 'กรุณาเข้าสู่ระบบอีกครั้ง' }); return resetSession(); }
@@ -790,6 +790,13 @@ function init() {
   document.addEventListener('visibilitychange', () => { if (!document.hidden) refreshPending(false); });
   $('username').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); $('password').focus(); } });
   $('password').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); handleLogin(); } });
+  // มาจากปุ่ม "ลางาน" ในแอปลงเวลา: ?sso=ตั๋ว → เข้าสู่ระบบให้อัตโนมัติ (ตั๋วใช้ได้ครั้งเดียว ลบออกจาก URL ทันที)
+  const q = new URLSearchParams(location.search), sso = q.get('sso');
+  if (sso) {
+    q.delete('sso');
+    history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q : '') + location.hash);
+    api('ssoLogin', [sso], onLoginOk);
+  }
 }
 
 /* =========================================================
@@ -804,22 +811,24 @@ function togglePassword() {
 function handleLogin() {
   const u = $('username').value.trim(), p = $('password').value.trim();
   if (!u || !p) return warn('ข้อมูลไม่ครบถ้วน', 'กรุณากรอกชื่อผู้ใช้งานและรหัสผ่าน');
-  api('login', [u, p], res => {
-    S.token = res.token; S.user = res.user; S.history = res.history; S.years = res.years || [];
-    const role = S.user.role, canApprove = ['Admin', 'HR', 'HOD'].indexOf(role) > -1;
-    $('q-hod').classList.toggle('hidden', !canApprove);
-    $('q-hr').classList.toggle('hidden', ['Admin', 'HR'].indexOf(role) < 0);
-    $('q-team').classList.toggle('hidden', role !== 'HOD'); // HR/Admin ดูข้อมูลได้ที่หน้า HR อยู่แล้ว
-    $('login-page').classList.add('hidden');
-    ['main-app', 'bnav'].forEach(id => $(id).classList.remove('hidden'));
-    renderDashboard();
-    S.canApprove = canApprove;
-    setBadge(0);
-    clearInterval(S.poll);
-    if (canApprove) { refreshPending(true); S.poll = setInterval(() => refreshPending(false), 60000); }
-    const wantView = new URLSearchParams(location.search).get('v') || document.body.dataset.view;
-    switchTab(wantView === 'hod' && canApprove ? 'hod' : 'user');
-  });
+  api('login', [u, p], onLoginOk);
+}
+// เข้าสู่ระบบสำเร็จ (ทั้งกรอกรหัสเอง และเข้าผ่านปุ่ม "ลางาน" ในแอปลงเวลา)
+function onLoginOk(res) {
+  S.token = res.token; S.user = res.user; S.history = res.history; S.years = res.years || [];
+  const role = S.user.role, canApprove = ['Admin', 'HR', 'HOD'].indexOf(role) > -1;
+  $('q-hod').classList.toggle('hidden', !canApprove);
+  $('q-hr').classList.toggle('hidden', ['Admin', 'HR'].indexOf(role) < 0);
+  $('q-team').classList.toggle('hidden', role !== 'HOD'); // HR/Admin ดูข้อมูลได้ที่หน้า HR อยู่แล้ว
+  $('login-page').classList.add('hidden');
+  ['main-app', 'bnav'].forEach(id => $(id).classList.remove('hidden'));
+  renderDashboard();
+  S.canApprove = canApprove;
+  setBadge(0);
+  clearInterval(S.poll);
+  if (canApprove) { refreshPending(true); S.poll = setInterval(() => refreshPending(false), 60000); }
+  const wantView = new URLSearchParams(location.search).get('v') || document.body.dataset.view;
+  switchTab(wantView === 'hod' && canApprove ? 'hod' : 'user');
 }
 
 function handleLogout() {
