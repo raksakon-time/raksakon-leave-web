@@ -865,6 +865,7 @@ function refreshPending(announce) {
     if (!S.token || !res || !res.success) return;
     const prev = S.pending;
     setBadge(res.count);
+    if (res.count !== prev && S.mgrSig && S.tab === 'hod') loadMgr('hod', true);   // มีใบลาใหม่ระหว่างเปิดหน้าอนุมัติ
     if (res.count > 0 && (announce || res.count > prev)) toastInfo('มีรายการรออนุมัติ ' + res.count + ' รายการ');
   }).catch(() => {});
 }
@@ -926,6 +927,7 @@ function onLoginOk(res) {
   if (canApprove) { refreshPending(true); S.poll = setInterval(() => refreshPending(false), 60000); }
   const wantView = new URLSearchParams(location.search).get('v') || document.body.dataset.view;
   switchTab(wantView === 'hod' && canApprove ? 'hod' : 'user');
+  if (canApprove && S.tab === 'user') loadMgr(null, true);   // โหลดล่วงหน้าเงียบ ๆ ให้หน้าอนุมัติเปิดได้ทันที
 }
 
 function handleLogout() {
@@ -937,7 +939,7 @@ function handleLogout() {
 }
 
 function resetSession() {
-  Object.assign(S, { token: null, user: null, history: [], years: [], leaves: [], users: [], hrYears: [] });
+  Object.assign(S, { token: null, user: null, history: [], years: [], leaves: [], users: [], hrYears: [], mgrSig: '', tab: '' });
   if (S.chart) { S.chart.destroy(); S.chart = null; }
   $('username').value = ''; $('password').value = ''; $('password').type = 'password';
   $('eye').innerHTML = ic('eye', 'w-6 h-6');
@@ -980,11 +982,25 @@ function switchTab(tab) {
   document.body.classList.add('plain');   // ทุกหน้าใช้หัวเรียบ (หน้าหลักแบบบัตรสิทธิ์ไม่มีภาพประกอบ)
   window.scrollTo(0, 0);
   setSidebar(false);
+  S.tab = tab;
   if (tab === 'user') { userTitles(); return; }
-  api('getAllLeavesForHR', [], res => {
-    S.leaves = res.data; S.users = res.users || []; S.hrYears = res.years || []; S.curYear = res.year;
-    tab === 'hod' ? renderHOD() : tab === 'team' ? setupTeam() : setupHR();
-  });
+  // เคยโหลดแล้ว: แสดงข้อมูลเดิมทันที แล้วดึงใหม่เงียบ ๆ (ไม่มีหน้าจอโหลดคั่น) · ครั้งแรก: ขึ้นหน้าจอโหลดตามเดิม
+  if (S.mgrSig) { mgrDraw(tab); loadMgr(tab, true); } else loadMgr(tab, false);
+}
+
+const mgrDraw = tab => tab === 'hod' ? renderHOD() : tab === 'team' ? setupTeam() : tab === 'hr' ? setupHR() : null;
+/** ดึงใบลาทั้งหมด (หน้าอนุมัติ / แผนก / HR) · silent = ไม่ขึ้นหน้าจอโหลด และวาดใหม่เฉพาะเมื่อข้อมูลเปลี่ยนและยังอยู่หน้านั้น */
+function loadMgr(tab, silent) {
+  const apply = res => {
+    const sig = JSON.stringify([res.data, res.users, res.years]), changed = sig !== S.mgrSig;
+    S.leaves = res.data; S.users = res.users || []; S.hrYears = res.years || []; S.curYear = res.year; S.mgrSig = sig;
+    return changed;
+  };
+  if (!silent) return api('getAllLeavesForHR', [], res => { apply(res); mgrDraw(tab); });
+  rpc('getAllLeavesForHR', [S.token]).then(res => {
+    if (!S.token || !res || !res.success) return;
+    if (apply(res) && tab && S.tab === tab) mgrDraw(tab);
+  }).catch(() => {});
 }
 
 /** เมนูลัดของพนักงาน: หน้าหลัก / ยื่นลา / ประวัติ (อยู่ในหน้าแดชบอร์ดเดียวกัน) */
@@ -1540,12 +1556,21 @@ function hlBind() {
     fg.addEventListener('pointerup', end); fg.addEventListener('pointercancel', end);
   });
 }
+// ส่งผลพิจารณาแบบไม่บังหน้าจอ: ย้ายรายการไปแท็บผลทันที แล้วบันทึกเบื้องหลัง · ไม่สำเร็จ = คืนรายการและแจ้งเตือน
 function hlSend(id, status, remark) {
-  api('updateHODApproval', [id, status, remark], res => {
-    delete S.hlPend[id];
-    const l = S.leaves.find(x => x.id === id);
-    if (l) Object.assign(l, { hod_status: status, status: status, hod_remark: remark || '-', state: status === 'Approved' ? 'approved' : 'rejected' });
-    renderHOD(); done(res, status === 'Approved' ? 'อนุมัติเรียบร้อย' : 'บันทึกการไม่อนุมัติเรียบร้อย');
+  delete S.hlPend[id];
+  const l = S.leaves.find(x => x.id === id), prev = l && Object.assign({}, l);
+  if (l) Object.assign(l, { hod_status: status, status: status, hod_remark: remark || '-', state: status === 'Approved' ? 'approved' : 'rejected' });
+  renderHOD();
+  const undo = () => { if (l && prev) { Object.assign(l, prev); renderHOD(); } };
+  rpc('updateHODApproval', [S.token, id, status, remark]).then(res => {
+    if (res && res.success) { S.mgrSig = 'x'; setBadge(Math.max(0, S.pending - 1)); return done(res, status === 'Approved' ? 'อนุมัติเรียบร้อย' : 'บันทึกการไม่อนุมัติเรียบร้อย'); }
+    undo();
+    if (res && res.expired) { swal({ icon: 'warning', title: 'หมดเวลาการใช้งาน', text: 'กรุณาเข้าสู่ระบบอีกครั้ง' }); return resetSession(); }
+    swal({ icon: 'error', title: 'บันทึกผลไม่สำเร็จ', text: (res && res.message) || 'เกิดข้อผิดพลาด' });
+  }, err => {
+    undo();
+    swal({ icon: 'error', title: 'เชื่อมต่อเซิร์ฟเวอร์ไม่สำเร็จ', text: 'ผลพิจารณายังไม่ถูกบันทึก กรุณาลองใหม่' });
   });
 }
 function hlApprove(id) {
