@@ -696,7 +696,7 @@ const QUOTA_DEFS = [
   ['vacation', 'ลาพักร้อน', 'sun', 'rgb(var(--p100))', 'rgb(var(--p600))', 'rgb(var(--p600))'],
   ['personal', 'ลากิจ', 'briefcase', 'rgb(var(--p50))', 'rgb(var(--p500))', 'rgb(var(--p400))']
 ];
-const STATE = { approved: ['อนุมัติ', 'chip-ok'], rejected: ['ปฏิเสธ', 'chip-no'], cancelled: ['ยกเลิกแล้ว', 'chip-off'], pending: ['รอพิจารณา', 'chip-wait'] };
+const STATE = { approved: ['อนุมัติ', 'chip-ok'], rejected: ['ไม่อนุมัติ', 'chip-no'], cancelled: ['ยกเลิกแล้ว', 'chip-off'], pending: ['รอพิจารณา', 'chip-wait'] };
 const TITLES = { user: 'แดชบอร์ด', hod: 'รายการรอพิจารณาอนุมัติ', team: 'ประวัติและโควต้าของแผนก', hr: 'จัดการข้อมูลส่วนกลาง (HR)' };
 const THAI_MONTHS = ['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'];
 
@@ -1316,7 +1316,7 @@ function renderHOD() {
   const f = S.hodFilter || 'pending';
   $('hod-tabs').innerHTML = HOD_TABS.map(([k, t]) => '<button type="button" class="pill' + (k === f ? ' on' : '') + '" aria-pressed="' + (k === f) + '" onclick="hodTab(\'' + k + '\')">' + t + (k === 'pending' && rows.length ? '<span class="cnt">' + rows.length + '</span>' : '') + '</button>').join('');
   const list = f === 'pending' ? rows : S.leaves.filter(l => l.state === f).slice(0, 40);
-  if (f === 'pending' && list.length) { $('hod-list').innerHTML = hlList(list); hlBind(); renderHodChart(); return; }
+  if (list.length) { $('hod-list').innerHTML = hlList(list, f); if (f === 'pending') hlBind(); renderHodChart(); return; }   // ทุกแท็บเป็นลิสต์ · ปัดได้เฉพาะรอพิจารณา
   $('hod-list').innerHTML = !list.length ? '<div class="card p-8 text-center font-bold text-slate-500 lg:col-span-2">' + (f === 'pending' ? '✨ ไม่มีรายการค้างพิจารณา' : 'ยังไม่มีรายการ') + '</div>' : list.map(l => {
     const id = esc(l.id), note = l.hod_remark && l.hod_remark !== '-' ? '<p class="text-sm text-slate-600">💬 ' + esc(l.hod_remark) + '</p>' : '';
     return '<div class="hod-card">' +
@@ -1358,13 +1358,29 @@ function renderHodChart() {
 const HL_X = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>';
 const HL_OK = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 S.hlPend = S.hlPend || {};   // อนุมัติแล้วแต่ยังรอส่ง (กดย้อนกลับได้ 5 วินาที)
-function hlList(list) {
+function hlList(list, mode) {
+  const pend = mode === 'pending';
   return '<div class="hl lg:col-span-2">' +
-    '<p class="px-4 pt-3 pb-2 text-[13px] text-slate-500 lg:px-[18px]">ปัดรายการไปทางซ้ายเพื่ออนุมัติหรือไม่อนุมัติ · แตะรายการเพื่อดูรายละเอียดและใส่ความเห็น</p>' +
+    '<p class="px-4 pt-3 pb-2 text-[13px] text-slate-500 lg:px-[18px]">' + (pend ? 'ปัดรายการไปทางซ้ายเพื่ออนุมัติหรือไม่อนุมัติ · แตะรายการเพื่อดูรายละเอียดและใส่ความเห็น' : 'แตะรายการเพื่อดูรายละเอียดและความเห็นของผู้พิจารณา') + '</p>' +
     '<div class="hl-head"><span></span><span>ผู้ยื่น</span><span>ประเภท</span><span>วันที่ลา</span><span>เหตุผล</span><span></span></div>' +
     list.map(l => {
       const id = esc(l.id), nm = esc(l.employee_name || '-');
-      if (S.hlPend[l.id]) return '<div class="hl-row"><div class="hl-done">' + HL_OK + '<span>อนุมัติใบลาของ ' + nm + ' แล้ว</span><button type="button" onclick="hlUndo(\'' + id + '\')">ย้อนกลับ</button></div></div>';
+      if (pend && S.hlPend[l.id]) return '<div class="hl-row"><div class="hl-done">' + HL_OK + '<span>อนุมัติใบลาของ ' + nm + ' แล้ว</span><button type="button" onclick="hlUndo(\'' + id + '\')">ย้อนกลับ</button></div></div>';
+      const note = l.hod_remark && l.hod_remark !== '-' ? '<p class="text-sm text-slate-700"><b>ความเห็นผู้พิจารณา:</b> ' + esc(l.hod_remark) + '</p>' : '<p class="text-sm text-slate-500">ไม่มีความเห็นจากผู้พิจารณา</p>';
+      if (!pend) return '<div class="hl-row" data-id="' + id + '"><div class="hl-fg">' +
+          '<button type="button" class="hl-main" aria-expanded="false" onclick="hlToggle(this)">' +
+            '<span class="hl-av">' + esc(initials(l.employee_name)) + '</span>' +
+            '<span class="hl-body">' +
+              '<span class="hl-name"><span class="block font-semibold text-[15px] text-slate-900 truncate">' + nm + '</span>' +
+                '<span class="block text-xs text-[#64748b]">รหัส ' + esc(l.user_id) + ' · ยื่น ' + esc(l.created_at || '-') + '</span></span>' +
+              '<span class="hl-type"><span class="chip bg-[rgb(var(--p100))] text-[rgb(var(--p600))]">' + esc(l.type) + '</span></span>' +
+              '<span class="hl-date">' + dateRange(l) + ' <span class="font-medium text-[#64748b]">· ' + fmtDays(l.days) + ' วัน</span></span>' +
+              '<span class="hl-why">' + badge(l) + ' ' + esc(l.reason || '-') + '</span>' +
+            '</span>' +
+            '<span class="hl-chev">' + ic('chevron', 'w-[18px] h-[18px]') + '</span>' +
+          '</button>' +
+          '<div class="hl-exp"><p class="text-sm text-slate-600 break-words">' + esc(l.reason || '-') + certLink(l) + '</p>' + note + '</div>' +
+        '</div></div>';
       return '<div class="hl-row" data-id="' + id + '">' +
         '<div class="hl-act"><button type="button" class="hl-no" tabindex="-1" onclick="hlReject(\'' + id + '\')">' + HL_X + 'ไม่อนุมัติ</button>' +
           '<button type="button" class="hl-ok" tabindex="-1" onclick="hlApprove(\'' + id + '\')">' + HL_OK + 'อนุมัติ</button></div>' +
