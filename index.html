@@ -269,12 +269,22 @@ body.plain .hd-btn{color:#475569}
 body.plain .hd-btn:hover{background:rgb(var(--p50));color:rgb(var(--primary))}
 body.plain .hd-sub{color:#64748b}
 body.plain #hello-name{font-size:26px;font-weight:700}
-.bnav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #e2e8f0;z-index:60;padding-bottom:env(safe-area-inset-bottom)}
-.bn{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:10px 0 11px;color:#94a3b8;font-family:'Anuphan','Sarabun',sans-serif;font-size:12px;font-weight:500;cursor:pointer;min-width:0}
-.bn:hover{color:#475569}
+.bnav{position:fixed;left:0;right:0;bottom:0;z-index:60;padding:0 12px max(14px,env(safe-area-inset-bottom));pointer-events:none}
+.bnav .bn-wrap{pointer-events:auto;position:relative;width:100%;height:68px;padding:0 4px;align-items:center;background:rgb(255 255 255 / .88);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid rgb(226 232 240 / .8);border-radius:24px;box-shadow:0 12px 32px rgb(15 23 42 / .16);transition:width .32s cubic-bezier(.2,.8,.2,1),height .32s cubic-bezier(.2,.8,.2,1),border-radius .32s,margin .32s}
+.bn{position:relative;flex:1;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:#64748b;font-family:'Anuphan','Sarabun',sans-serif;font-size:12px;font-weight:500;cursor:pointer;min-width:0;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.bn-pill{display:flex;align-items:center;justify-content:center;width:48px;height:28px;border-radius:999px;transition:background .2s,width .32s,height .32s}
+.bn:hover{color:#334155}
 .bn.on{color:rgb(var(--primary))}
+.bn.on .bn-pill{background:rgb(var(--primary) / .1)}
+.bn.on .bn-lbl{font-weight:600}
 .bn.hidden{display:none}
-.bn .menu-badge{top:4px;right:auto;left:50%;margin-left:6px}
+.bn .menu-badge{top:6px;right:auto;left:50%;margin-left:8px}
+@media (max-width:1023px){
+  body.nav-mini .bnav .bn-wrap{width:56px;height:56px;border-radius:28px;margin:0 auto 6px 0;padding:0;justify-content:center}
+  body.nav-mini .bn:not(.on),body.nav-mini .bn-lbl,body.nav-mini .bn .menu-badge{display:none}
+  body.nav-mini .bn.on .bn-pill{width:40px;height:40px}
+}
+@media (prefers-reduced-motion:reduce){.bnav .bn-wrap,.bn-pill{transition:none}}
 .th-opt{width:100%;display:flex;align-items:center;gap:12px;padding:12px;border:2px solid #e2e8f0;border-radius:16px;background:#fff;text-align:left;cursor:pointer}
 .th-opt.on{border-color:rgb(var(--primary));background:rgb(var(--p50))}
 .th-sw{display:flex;gap:4px}.th-sw i{width:20px;height:20px;border-radius:50%;display:block}
@@ -282,10 +292,11 @@ body.plain #hello-name{font-size:26px;font-weight:700}
 /* จอคอม (กว้าง 1024px ขึ้นไป): เมนูล่างกลายเป็นแถบเมนูด้านซ้าย */
 .sb-only{display:none}
 @media (min-width:1024px){
-  .bnav{top:0;right:auto;width:240px;border-top:0;border-right:1px solid #e2e8f0;padding:20px 14px 0;display:flex;flex-direction:column}
+  .bnav{top:0;right:auto;width:240px;background:#fff;border-right:1px solid #e2e8f0;padding:20px 14px 0;display:flex;flex-direction:column;pointer-events:auto}
   .bnav.hidden{display:none}
-  .bnav .bn-wrap{max-width:none;margin:0;padding:0;flex-direction:column;justify-content:flex-start;gap:4px}
+  .bnav .bn-wrap{max-width:none;width:auto;height:auto;margin:0;padding:0;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:4px;background:none;border:0;border-radius:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
   .bn{flex:none;flex-direction:row;justify-content:flex-start;gap:12px;height:46px;padding:0 12px;border-radius:12px;font-size:15px;color:#64748b}
+  .bn-pill,.bn.on .bn-pill{width:auto;height:auto;background:none}
   .bn:hover:not(.on){background:#f8fafc;color:#334155}
   .bn.on{background:rgb(var(--p100));font-weight:600}
   .bn .menu-badge{position:static;order:2;margin-left:auto;min-width:22px;height:22px;font-size:.75rem}
@@ -624,18 +635,18 @@ body.plain #hello-name{font-size:26px;font-weight:700}
     </main>
 </div>
 
-<!-- เมนูล่าง (แบบเดียวกับระบบลงเวลา) -->
+<!-- เมนูลอยด้านล่าง (แบบเดียวกับระบบลงเวลา · ยุบเป็นวงกลมเมื่อเลื่อนลง) · จอคอมเป็นแถบเมนูซ้าย -->
 <nav id="bnav" class="bnav hidden" aria-label="เมนูหลัก">
   <div class="sb-only sb-brand"><span class="sb-logo"><span data-i="calendar" data-c="w-[22px] h-[22px]"></span></span><span><span class="block font-head font-semibold text-[16px] text-slate-800 leading-tight">ระบบการลา</span><span class="block text-xs text-slate-500">รพ.รักษ์สกล</span></span></div>
   <div class="bn-wrap max-w-md mx-auto flex justify-around px-2">
     <div class="sb-only sb-lab">เมนู</div>
-    <button type="button" id="q-user" class="bn on" onclick="goUser('top')"><span data-i="home" data-c="w-[22px] h-[22px]"></span>หน้าหลัก</button>
-    <button type="button" id="q-form" class="bn" onclick="goUser('form')"><span data-i="plus" data-c="w-[22px] h-[22px]"></span>ยื่นลา</button>
-    <button type="button" id="q-hist" class="bn" onclick="goUser('hist')"><span data-i="list" data-c="w-[22px] h-[22px]"></span>ประวัติ</button>
+    <button type="button" id="q-user" class="bn on" onclick="goUser('top')"><span class="bn-pill"><span data-i="home" data-c="w-[22px] h-[22px]"></span></span><span class="bn-lbl">หน้าหลัก</span></button>
+    <button type="button" id="q-form" class="bn" onclick="goUser('form')"><span class="bn-pill"><span data-i="plus" data-c="w-[22px] h-[22px]"></span></span><span class="bn-lbl">ยื่นลา</span></button>
+    <button type="button" id="q-hist" class="bn" onclick="goUser('hist')"><span class="bn-pill"><span data-i="list" data-c="w-[22px] h-[22px]"></span></span><span class="bn-lbl">ประวัติ</span></button>
     <div id="sb-lab-mgr" class="sb-only sb-lab hidden" style="margin-top:10px">หัวหน้า / HR</div>
-    <button type="button" id="q-hod" class="bn hidden" onclick="switchTab('hod')"><span data-i="check" data-c="w-[22px] h-[22px]"></span><span id="badge-q" class="menu-badge hidden">0</span>อนุมัติ</button>
-    <button type="button" id="q-team" class="bn hidden" onclick="switchTab('team')"><span data-i="users" data-c="w-[22px] h-[22px]"></span>แผนก</button>
-    <button type="button" id="q-hr" class="bn hidden" onclick="switchTab('hr')"><span data-i="pie" data-c="w-[22px] h-[22px]"></span>HR</button>
+    <button type="button" id="q-hod" class="bn hidden" onclick="switchTab('hod')"><span class="bn-pill"><span data-i="check" data-c="w-[22px] h-[22px]"></span></span><span class="bn-lbl">อนุมัติ</span><span id="badge-q" class="menu-badge hidden">0</span></button>
+    <button type="button" id="q-team" class="bn hidden" onclick="switchTab('team')"><span class="bn-pill"><span data-i="users" data-c="w-[22px] h-[22px]"></span></span><span class="bn-lbl">แผนก</span></button>
+    <button type="button" id="q-hr" class="bn hidden" onclick="switchTab('hr')"><span class="bn-pill"><span data-i="pie" data-c="w-[22px] h-[22px]"></span></span><span class="bn-lbl">HR</span></button>
   </div>
   <div class="sb-only sb-me"><span id="sb-av" class="sb-av">--</span><span class="min-w-0"><span id="sb-name" class="block text-sm font-semibold text-slate-800 truncate">--</span><span id="sb-dept" class="block text-xs text-slate-500 truncate">--</span></span></div>
 </nav>
@@ -1353,6 +1364,23 @@ function renderHodChart() {
       : '<span class="absolute inset-0 flex items-center justify-center text-sm font-semibold text-[#64748b]">ยังไม่มีคนลาใน 30 วันข้างหน้า</span>');
   $('hod-chart-x').innerHTML = [0, 10, 20, 29].map(i => '<span>' + dm(days[i]) + '</span>').join('');
 }
+
+/* ---------- เมนูลอย: เลื่อนลง = ยุบเป็นวงกลม (เหลือหน้าปัจจุบัน) · เลื่อนขึ้นหรือแตะ = กางกลับ (มือถือเท่านั้น) ---------- */
+(function () {
+  const mini = v => document.body.classList.toggle('nav-mini', v), wide = () => matchMedia('(min-width:1024px)').matches;
+  let last = window.scrollY;
+  window.addEventListener('scroll', () => {
+    const y = window.scrollY, max = document.documentElement.scrollHeight - innerHeight, d = y - last;
+    if (y < 0 || y > max + 1) return;                     // iOS เด้งตอนสุดหน้า ไม่นับ
+    if (d > 6) { if (y > 24 && !wide()) mini(true); last = y; }
+    else if (d < -2) { mini(false); last = y; }
+  }, { passive: true });
+  // ตอนยุบ: แตะวงกลม = กางเมนู ไม่เปลี่ยนหน้า
+  document.addEventListener('click', e => {
+    if (!document.body.classList.contains('nav-mini') || !e.target.closest('#bnav .bn')) return;
+    e.preventDefault(); e.stopPropagation(); mini(false);
+  }, true);
+})();
 
 /* ---------- รายการรออนุมัติแบบลิสต์ ---------- */
 const HL_X = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>';
