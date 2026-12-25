@@ -260,6 +260,30 @@ body.plain .hd-title{display:block}
 .main-sheet{background:#fff;margin-top:-76px;border-radius:2rem 2rem 0 0;box-shadow:0 -6px 18px rgb(15 23 42 / .14);min-height:calc(100dvh - 120px);z-index:5}
 body.plain .main-sheet{background:none;margin-top:0;border-radius:0;box-shadow:none;min-height:0}
 body.plain #u-profile{display:none}
+/* หน้าหลักระบบลา: หน้าหลัก / ยื่นลา / ประวัติ สลับกันแสดง (เมนูล่างหรือแถบซ้าย) */
+#view-user[data-mode="home"] #u-form-wrap,#view-user[data-mode="home"] #hist-card,#view-user[data-mode="home"] #u-back{display:none}
+#view-user[data-mode="form"] #u-home,#view-user[data-mode="form"] #hist-card{display:none}
+#view-user[data-mode="hist"] #u-home,#view-user[data-mode="hist"] #u-form-wrap{display:none}
+.u-back-btn{min-height:40px;font-size:14px;font-weight:600;color:rgb(var(--primary))}
+.u-pass{position:relative;margin-top:8px}
+.u-pass::before{content:"";position:absolute;left:14px;right:14px;top:-8px;height:30px;border-radius:20px;background:rgb(var(--p200));opacity:.7}
+.u-pass-in{position:relative;background:rgb(var(--p900));color:#fff;border-radius:22px;overflow:hidden}
+.u-pass-top{padding:18px 20px 16px}
+.u-pass-lbl{font-size:12.5px;color:rgb(var(--p200))}
+.u-pass-num{font-size:34px;font-weight:600;letter-spacing:-1px;line-height:1.05;font-variant-numeric:tabular-nums}
+.u-pass-num small{font-size:15px;font-weight:500;color:rgb(var(--p200));letter-spacing:0}
+.u-pass-cut{position:relative;border-top:2px dashed rgb(255 255 255 / .22)}
+.u-pass-cut::before,.u-pass-cut::after{content:"";position:absolute;top:-11px;width:22px;height:22px;border-radius:11px;background:#f8fafc}
+.u-pass-cut::before{left:-11px}.u-pass-cut::after{right:-11px}
+.u-pass-bot{padding:14px 20px 18px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;font-size:12px;color:rgb(var(--p200))}
+.u-pass-bot b{display:block;font-size:14.5px;color:#fff;font-weight:600;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.u-cta{position:relative;width:100%;height:60px;border-radius:30px;background:#fff;box-shadow:var(--e1);display:flex;align-items:center;justify-content:center;gap:8px;font-family:'Anuphan','Sarabun',sans-serif;font-size:16px;font-weight:600;color:#374151}
+.u-cta:hover{box-shadow:0 4px 14px rgb(15 23 42 / .08)}
+.u-cta-knob{position:absolute;left:5px;top:5px;width:50px;height:50px;border-radius:25px;background:rgb(var(--p900));color:#fff;display:flex;align-items:center;justify-content:center}
+.u-cta-arr{color:#6b7280}
+.u-stat{background:#fff;border-radius:14px;padding:10px 12px;box-shadow:var(--e1)}
+.u-next{background:#fff;border-radius:16px;padding:12px 14px;display:flex;align-items:center;gap:12px;box-shadow:var(--e1)}
+@media (min-width:1024px){.u-pass-num{font-size:40px}}
 .hd-pill{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;margin-right:4px;border-radius:999px;background:rgb(255 255 255 / .16);color:#fff;font-family:'Anuphan','Sarabun',sans-serif;font-size:13px;font-weight:500;text-decoration:none}
 .hd-pill:hover{background:rgb(255 255 255 / .26)}
 body.plain .hd-pill{background:rgb(var(--p50));color:rgb(var(--primary))}
@@ -389,10 +413,18 @@ body.plain #hello-name{font-size:26px;font-weight:700}
       </div>
 
       <!-- ===== View: Dashboard ===== -->
-      <div id="view-user" class="space-y-4 max-w-[1400px] mx-auto">
+      <div id="view-user" data-mode="home" class="space-y-4 max-w-[1400px] mx-auto">
+        <div id="u-back"><button type="button" onclick="goUser('top')" class="u-back-btn">‹ กลับหน้าหลัก</button></div>
+        <!-- หน้าหลักแบบบัตรสิทธิ์การลา (แบบ C) -->
+        <div id="u-home" class="grid grid-cols-1 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] gap-4 lg:gap-6">
+          <div class="space-y-4 min-w-0">
         <div class="flex items-center gap-2 overflow-x-auto pt-1" id="u-year-pills" role="group" aria-label="เลือกปี"></div>
         <select id="u-year" onchange="changeYear()" class="hidden" aria-hidden="true" tabindex="-1"></select>
-
+            <div id="u-pass"></div>
+            <button type="button" class="u-cta" onclick="goUser('form')"><span class="u-cta-knob"><span data-i="plus" data-c="w-6 h-6"></span></span>ยื่นใบลา<span class="u-cta-arr" aria-hidden="true">›</span></button>
+            <div id="u-sum" class="grid grid-cols-3 gap-2"></div>
+        <p id="vac-note" class="text-xs sm:text-sm text-slate-500 px-1"></p>
+            <div class="hidden">
         <div class="soft-panel grid grid-cols-2 lg:grid-cols-4 gap-3">
           <div id="stat-cards" class="contents"></div>
           <div class="qcard">
@@ -403,13 +435,35 @@ body.plain #hello-name{font-size:26px;font-weight:700}
             <p id="quota-total-used" class="text-xs text-[#64748b]"></p>
           </div>
         </div>
-        <p id="vac-note" class="text-xs sm:text-sm text-slate-500 px-1"></p>
+            </div>
+          </div>
+          <div class="space-y-3 min-w-0">
+            <div class="flex items-baseline justify-between gap-2"><h3 class="font-head text-[15px] font-bold text-slate-800">ใบลาถัดไป</h3><button type="button" onclick="goUser('hist')" class="text-sm font-semibold min-h-[44px]" style="color:rgb(var(--primary))">ประวัติทั้งหมด ›</button></div>
+            <div id="u-next" class="space-y-2"></div>
+            <div class="soft-panel">
+              <div class="flex items-center justify-between gap-2">
+                <p class="font-head font-semibold flex items-center gap-2"><span class="w-8 h-8 rounded-[10px] bg-white flex items-center justify-center" style="color:rgb(var(--p600))" data-i="calendar" data-c="w-[18px] h-[18px]"></span><span id="month-title">วันลารายเดือน</span></p>
+                <p class="text-xl font-bold"><span id="month-total">0</span> วัน</p>
+              </div>
+              <div id="month-bars" class="mt-4 h-[150px] flex items-end justify-between gap-1" role="img" aria-label="กราฟวันลารายเดือน"></div>
+              <div class="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-600">
+                <span class="flex items-center gap-1.5"><i class="w-2.5 h-2.5 rounded-[3px]" style="background:rgb(var(--p300))"></i>อนุมัติแล้ว</span>
+                <span class="flex items-center gap-1.5"><i class="w-2.5 h-2.5 rounded-[3px]" style="background:rgb(var(--p600))"></i>เดือนนี้</span>
+                <span class="flex items-center gap-1.5"><i class="w-2.5 h-2.5 rounded-[3px]" style="background:rgb(var(--r400))"></i>รอพิจารณา</span>
+              </div>
+            </div>
+            <div class="hidden">
+            <div class="grid grid-cols-2 gap-3">
+              <div class="qcard !bg-[rgb(var(--p100))] !shadow-none"><span class="qcard-ico" style="color:#047857" data-i="check" data-c="w-7 h-7"></span><p class="font-head font-semibold">อนุมัติแล้ว</p><p class="text-[22px] font-bold leading-tight"><span id="sum-ok">0</span> ใบ</p><p id="sum-ok-days" class="text-[13px] text-[#64748b]">0 วัน</p></div>
+              <div class="qcard !bg-[rgb(var(--p100))] !shadow-none"><span class="qcard-ico" style="color:#B45309" data-i="clock" data-c="w-7 h-7"></span><p class="font-head font-semibold">รอพิจารณา</p><p class="text-[22px] font-bold leading-tight"><span id="sum-wait">0</span> ใบ</p><p id="sum-wait-days" class="text-[13px] text-[#64748b]">0 วัน</p></div>
+            </div>
+            </div>
+          </div>
+        </div>
 
-        <button type="button" onclick="goUser('form')" class="btn-coral w-full lg:hidden"><span data-i="plus" data-c="w-6 h-6"></span>ยื่นคำขอลา</button>
-
-        <div class="grid grid-cols-1 lg:grid-cols-5 gap-4">
+        <div id="u-form-wrap" class="max-w-3xl">
           <!-- ฟอร์มยื่นลา -->
-          <div id="u-form-card" class="lg:col-span-3 card !rounded-[28px]">
+          <div id="u-form-card" class="card !rounded-[28px]">
             <div class="form-hero">
               <div class="flex items-center justify-between gap-3">
                 <h3 id="u-form-title" class="text-lg font-bold">ยื่นแบบคำขอการลา</h3>
@@ -454,26 +508,6 @@ body.plain #hello-name{font-size:26px;font-weight:700}
                 <input type="file" id="u-cert" accept="image/*,.pdf">
               </div>
               <button type="button" onclick="submitLeave()" class="btn-coral w-full"><span data-i="send"></span><span id="u-submit-label">ส่งคำขอการลา</span></button>
-            </div>
-          </div>
-
-          <!-- วันลารายเดือน + สรุปปี -->
-          <div class="lg:col-span-2 space-y-4">
-            <div class="soft-panel">
-              <div class="flex items-center justify-between gap-2">
-                <p class="font-head font-semibold flex items-center gap-2"><span class="w-8 h-8 rounded-[10px] bg-white flex items-center justify-center" style="color:rgb(var(--p600))" data-i="calendar" data-c="w-[18px] h-[18px]"></span><span id="month-title">วันลารายเดือน</span></p>
-                <p class="text-xl font-bold"><span id="month-total">0</span> วัน</p>
-              </div>
-              <div id="month-bars" class="mt-4 h-[150px] flex items-end justify-between gap-1" role="img" aria-label="กราฟวันลารายเดือน"></div>
-              <div class="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-600">
-                <span class="flex items-center gap-1.5"><i class="w-2.5 h-2.5 rounded-[3px]" style="background:rgb(var(--p300))"></i>อนุมัติแล้ว</span>
-                <span class="flex items-center gap-1.5"><i class="w-2.5 h-2.5 rounded-[3px]" style="background:rgb(var(--p600))"></i>เดือนนี้</span>
-                <span class="flex items-center gap-1.5"><i class="w-2.5 h-2.5 rounded-[3px]" style="background:rgb(var(--r400))"></i>รอพิจารณา</span>
-              </div>
-            </div>
-            <div class="grid grid-cols-2 gap-3">
-              <div class="qcard !bg-[rgb(var(--p100))] !shadow-none"><span class="qcard-ico" style="color:#047857" data-i="check" data-c="w-7 h-7"></span><p class="font-head font-semibold">อนุมัติแล้ว</p><p class="text-[22px] font-bold leading-tight"><span id="sum-ok">0</span> ใบ</p><p id="sum-ok-days" class="text-[13px] text-[#64748b]">0 วัน</p></div>
-              <div class="qcard !bg-[rgb(var(--p100))] !shadow-none"><span class="qcard-ico" style="color:#B45309" data-i="clock" data-c="w-7 h-7"></span><p class="font-head font-semibold">รอพิจารณา</p><p class="text-[22px] font-bold leading-tight"><span id="sum-wait">0</span> ใบ</p><p id="sum-wait-days" class="text-[13px] text-[#64748b]">0 วัน</p></div>
             </div>
           </div>
         </div>
@@ -943,10 +977,10 @@ function switchTab(tab) {
   });
   ['form', 'hist'].forEach(t => $('q-' + t).classList.remove('on'));
   // หน้าหลักใช้หัวสีมีภาพประกอบ หน้าอื่นใช้หัวขาวเรียบ (แบบเดียวกับระบบลงเวลา)
-  document.body.classList.toggle('plain', tab !== 'user');
+  document.body.classList.add('plain');   // ทุกหน้าใช้หัวเรียบ (หน้าหลักแบบบัตรสิทธิ์ไม่มีภาพประกอบ)
   window.scrollTo(0, 0);
   setSidebar(false);
-  if (tab === 'user') return;
+  if (tab === 'user') { userTitles(); return; }
   api('getAllLeavesForHR', [], res => {
     S.leaves = res.data; S.users = res.users || []; S.hrYears = res.years || []; S.curYear = res.year;
     tab === 'hod' ? renderHOD() : tab === 'team' ? setupTeam() : setupHR();
@@ -956,10 +990,18 @@ function switchTab(tab) {
 /** เมนูลัดของพนักงาน: หน้าหลัก / ยื่นลา / ประวัติ (อยู่ในหน้าแดชบอร์ดเดียวกัน) */
 function goUser(where) {
   if ($('view-user').classList.contains('hidden')) switchTab('user');
-  const el = where === 'form' ? $('u-form-card') : where === 'hist' ? $('hist-card') : null;
-  ['user', 'form', 'hist'].forEach(t => $('q-' + t).classList.toggle('on', t === (where === 'form' ? 'form' : where === 'hist' ? 'hist' : 'user')));
-  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  else window.scrollTo({ top: 0, behavior: 'smooth' });
+  const m = where === 'form' ? 'form' : where === 'hist' ? 'hist' : 'home';
+  $('view-user').dataset.mode = m;   // หน้าหลัก / ยื่นลา / ประวัติ แสดงทีละส่วน
+  ['user', 'form', 'hist'].forEach(t => $('q-' + t).classList.toggle('on', t === (m === 'home' ? 'user' : m)));
+  userTitles();
+  window.scrollTo({ top: 0 });
+}
+/** หัวหน้าของระบบลา: หน้าหลัก = วันที่ + คำทักทาย · ยื่นลา / ประวัติ = ชื่อผู้ใช้ + ชื่อหน้า */
+function userTitles() {
+  if (!S.user || $('view-user').classList.contains('hidden')) return;
+  const m = $('view-user').dataset.mode || 'home', first = String(S.user.name || '').replace(/^(นางสาว|นาง|นาย|น\.ส\.)\s*/, '').split(/\s+/)[0];
+  $('page-title').textContent = m === 'home' ? new Date().toLocaleDateString('th-TH', { weekday: 'long', day: 'numeric', month: 'short' }) : (S.user.name || '--');
+  $('hello-name').textContent = m === 'home' ? greet() + ' ' + first : m === 'form' ? 'ยื่นใบลา' : 'ประวัติการลา';
 }
 
 function toggleSection(k) {
@@ -1003,10 +1045,35 @@ function renderDashboard() {
       '<div class="qbar"' + (d[0] === 'sick' ? ' style="background:rgb(var(--r100))"' : '') + '><span style="width:' + pct + '%;background:' + d[4] + '"></span></div></div>';
   }).join('');
   $('quota-total-used').textContent = 'ใช้ไป ' + fmtDays(usedAll) + ' วันในปีนี้';
+  renderPass(usedAll);
+  document.body.classList.add('plain'); userTitles();
 
   drawChart();
   toggleCert();
   renderHistory();
+}
+
+/** บัตรสิทธิ์การลา + สรุป 3 ช่อง + ใบลาถัดไป (หน้าหลักแบบ C) */
+function renderPass(usedAll) {
+  const u = S.user, q = u.quotas, keys = [['sick', 'ลาป่วย'], ['personal', 'ลากิจ'], ['vacation', 'ลาพักร้อน']].filter(k => !(u.no_vacation && k[0] === 'vacation'));
+  const pend = S.history.filter(l => l.state === 'pending'), ok = S.history.filter(l => l.state === 'approved');
+  $('u-pass').innerHTML = '<div class="u-pass"><div class="u-pass-in">' +
+    '<div class="u-pass-top"><div class="flex items-center justify-between gap-2 text-[12.5px]"><span style="color:rgb(var(--p200))">สิทธิ์การลา · ปี ' + (+u.year + 543) + '</span>' +
+      '<span class="font-semibold rounded-full px-2.5 py-0.5" style="background:rgb(110 231 183 / .16);color:#6ee7b7">คงเหลือ ' + fmtDays(u.total_remain) + ' วัน</span></div>' +
+      '<div class="flex items-end justify-between gap-2 mt-3.5">' + keys.map(([k, t]) => { const total = q[k].total, used = q[k].used;
+        return '<div class="min-w-0"><div class="u-pass-lbl">' + t + '</div><div class="u-pass-num">' + fmtDays(Math.max(0, total - used)) + '<small> / ' + fmtDays(total) + '</small></div><div class="text-[12.5px]" style="color:rgb(var(--p100))">ใช้ไป ' + fmtDays(used) + ' วัน</div></div>'; }).join('') + '</div></div>' +
+    '<div class="u-pass-cut"></div>' +
+    '<div class="u-pass-bot"><div>ผู้ใช้สิทธิ์<b>' + esc(String(u.name || '-').replace(/^(นางสาว|นาง|นาย|น\.ส\.)\s*/, '')) + '</b></div><div>แผนก<b>' + esc(pos(u) === '-' ? '-' : pos(u)) + '</b></div><div>รอพิจารณา<b style="color:#6ee7b7">' + pend.length + ' ใบ</b></div></div>' +
+    '</div></div>';
+  const st = (v, t) => '<div class="u-stat"><div class="text-[20px] font-bold leading-tight">' + v + '</div><div class="text-xs text-[#64748b]">' + t + '</div></div>';
+  $('u-sum').innerHTML = st(ok.length + ' ใบ', 'อนุมัติแล้ว') + st(pend.length + ' ใบ', 'รอพิจารณา') + st(fmtDays(usedAll) + ' วัน', 'ใช้ไปปีนี้');
+  const today = todayISO(), WD = ['อา.', 'จ.', 'อ.', 'พ.', 'พฤ.', 'ศ.', 'ส.'], MS = ['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+  const next = S.history.filter(l => (l.state === 'approved' || l.state === 'pending') && (l.end_date || l.start_date) >= today)
+    .sort((a, b) => String(a.start_date).localeCompare(String(b.start_date))).slice(0, 3);
+  $('u-next').innerHTML = next.length ? next.map(l => { const d = new Date(l.start_date + 'T00:00:00');
+    return '<div class="u-next"><div class="w-11 text-center flex-shrink-0"><div class="text-[11.5px] text-[#64748b]">' + WD[d.getDay()] + '</div><div class="text-[20px] font-bold leading-none">' + d.getDate() + '</div><div class="text-[11px] text-[#64748b]">' + MS[d.getMonth()] + '</div></div>' +
+      '<div class="w-px self-stretch bg-slate-200"></div><div class="flex-1 min-w-0"><p class="font-semibold text-[15px] truncate">' + esc(l.type) + ' · ' + fmtDays(l.days) + ' วัน</p><p class="text-[13px] text-[#64748b] truncate">' + dateRange(l) + '</p></div>' + badge(l) + '</div>'; }).join('')
+    : '<div class="u-next text-sm text-[#64748b]">ยังไม่มีใบลาที่กำลังจะถึง</div>';
 }
 
 function pickYear(y) { if (+$('u-year').value === +y) return; $('u-year').value = y; changeYear(); }
@@ -1161,7 +1228,7 @@ function startEdit(id) {
   $('u-reason').value = String(l.reason || '').replace(/\s*\(ลา \d{2}:\d{2}-\d{2}:\d{2} น\. [\d.]+ ชม\.\)\s*$/, '');
   toggleCert();
   setEditMode(id);
-  $('u-form-card').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  goUser('form');
 }
 
 function cancelEdit() { resetForm('u'); }
@@ -1232,7 +1299,7 @@ async function submitLeave() {
     const editing = S.editId;
     api(editing ? 'editLeave' : 'submitLeave', editing ? [editing, f, S.user.year] : [f, S.user.year], res => {
       S.user = res.user; S.history = res.history; S.years = res.years || S.years;
-      resetForm('u'); renderDashboard(); toast(editing ? 'บันทึกการแก้ไขเรียบร้อย' : 'ยื่นคำขอเรียบร้อย');
+      resetForm('u'); renderDashboard(); goUser('top'); toast(editing ? 'บันทึกการแก้ไขเรียบร้อย' : 'ยื่นคำขอเรียบร้อย');
     });
   } catch (e) { warn('ข้อมูลไม่ถูกต้อง', e.message); }
 }
