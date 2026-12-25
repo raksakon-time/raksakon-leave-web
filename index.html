@@ -19,7 +19,7 @@
 <script>(function(){var t='pink';try{t=localStorage.getItem('rt_theme')==='navy'?'navy':'pink'}catch(e){}document.documentElement.setAttribute('data-theme',t);var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='navy'?'#2A3C76':'#db2777'})();</script>
 <script src="https://cdn.tailwindcss.com/3.4.17"></script>
 <script>(function(){var sc=function(k){var o={};[50,100,200,300,400,500,600,700,800,900].forEach(function(n){o[n]='rgb(var(--'+k+n+') / <alpha-value>)'});return o};tailwind.config={theme:{extend:{colors:{blue:sc('p'),pink:sc('p'),rose:sc('r'),primary:'rgb(var(--primary) / <alpha-value>)',secondary:'rgb(var(--secondary) / <alpha-value>)'}}}}})();</script>
-<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700;800&family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@300;400;500;600;700&family=Sarabun:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.10.1/dist/sweetalert2.all.min.js"></script>
 <script src="https://cdn.sheetjs.com/xlsx-0.20.0/package/dist/xlsx.full.min.js"></script>
@@ -48,13 +48,12 @@ html[data-theme="navy"]{--primary:42 60 118;--secondary:214 57 63;
   --e2:0 8px 18px rgb(var(--primary) / .25);
 }
 html{font-size:15px;background-color:#f8fafc;background-image:var(--grad-page);background-attachment:fixed;min-height:100%}
-/* หัวข้อ เมนู ปุ่มหลัก = Prompt / เนื้อหา = Sarabun (ชุดเดียวกับระบบลงเวลา) */
-:is(h1,h2,h3,h4),.font-head,.nav-item,.btn-fill,#login-page .lg-btn{font-family:'Prompt','Sarabun',sans-serif;letter-spacing:.1px}
-:is(h1,h2,h3,h4,.font-head):is(.font-bold,.font-extrabold){font-weight:600}
+/* ทั้งแอปใช้ Anuphan (ชุดเดียวกับระบบลงเวลา 25/12/69) · เอกสาร PDF ยังใช้ Sarabun */
+:is(h1,h2,h3,h4),.font-head,.nav-item,.btn-fill,#login-page .lg-btn{font-family:'Anuphan','Sarabun',sans-serif;letter-spacing:.1px}
 .nav-item{font-weight:500}
 #login-page .lg-btn{font-weight:600}
-.swal2-title,.swal2-confirm,.swal2-cancel{font-family:'Prompt','Sarabun',sans-serif!important}
-body{font-family:'Sarabun',sans-serif;color:var(--ink);font-size:1rem;-webkit-font-smoothing:antialiased;min-height:100vh}
+.swal2-title,.swal2-confirm,.swal2-cancel{font-family:'Anuphan','Sarabun',sans-serif!important}
+body{font-family:'Anuphan','Sarabun',sans-serif;color:var(--ink);font-size:1rem;-webkit-font-smoothing:antialiased;min-height:100vh}
 .app-shell{height:100vh;height:100dvh}
 
 /* ---------- Surfaces ---------- */
@@ -145,7 +144,7 @@ input[type=file]::file-selector-button{margin-right:14px;padding:8px 18px;border
 .stick-2 th:first-child,.stick-2 td:first-child{left:0;min-width:84px;width:84px}
 .stick-2 th:nth-child(2),.stick-2 td:nth-child(2){left:84px;min-width:170px;box-shadow:1px 0 0 var(--line)}
 
-.swal2-popup{font-family:'Sarabun',sans-serif!important;border-radius:28px!important}
+.swal2-popup{font-family:'Anuphan','Sarabun',sans-serif!important;border-radius:28px!important}
 
 /* ---------- Print (ใบลา) ---------- */
 #pdf-template{display:none;font-family:'Sarabun',sans-serif;color:#000;line-height:1.9}
@@ -183,12 +182,12 @@ html{background:#fff;background-image:none}
 .qchip.on .qico{background:rgb(var(--p600));border-color:rgb(var(--p600));color:#fff;box-shadow:0 6px 14px rgb(var(--p600) / .28)}
 .qlbl{font-size:12px;color:#475569;white-space:nowrap}
 .qchip.on .qlbl{font-weight:700;color:rgb(var(--p600))}
-.pill{height:38px;padding:0 18px;border-radius:19px;background:rgb(var(--p100));color:rgb(var(--p600));font-family:'Prompt','Sarabun',sans-serif;font-size:14px;font-weight:500;white-space:nowrap;flex-shrink:0;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.pill{height:38px;padding:0 18px;border-radius:19px;background:rgb(var(--p100));color:rgb(var(--p600));font-family:'Anuphan','Sarabun',sans-serif;font-size:14px;font-weight:500;white-space:nowrap;flex-shrink:0;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
 .pill.on{background:rgb(var(--p600));color:#fff}
 .pill .cnt{min-width:20px;height:20px;border-radius:10px;background:rgb(var(--r400));color:#fff;font-size:12px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;padding:0 5px}
 .type-pill{height:44px;border-radius:22px;border:1.5px solid rgb(var(--p200));background:#fff;color:rgb(var(--p600));font-weight:700;cursor:pointer}
 .type-pill.on{background:rgb(var(--p600));border-color:rgb(var(--p600));color:#fff}
-.btn-coral{display:flex;align-items:center;justify-content:center;gap:8px;height:56px;border-radius:28px;background:linear-gradient(90deg,rgb(var(--secondary)),rgb(var(--r400)));color:#fff;font-family:'Prompt','Sarabun',sans-serif;font-size:18px;font-weight:600;box-shadow:0 10px 22px rgb(var(--secondary) / .26);cursor:pointer;transition:filter .2s}
+.btn-coral{display:flex;align-items:center;justify-content:center;gap:8px;height:56px;border-radius:28px;background:linear-gradient(90deg,rgb(var(--secondary)),rgb(var(--r400)));color:#fff;font-family:'Anuphan','Sarabun',sans-serif;font-size:18px;font-weight:600;box-shadow:0 10px 22px rgb(var(--secondary) / .26);cursor:pointer;transition:filter .2s}
 .btn-coral:hover{filter:brightness(1.05)}
 .form-hero{background:rgb(var(--p900));color:#fff;padding:18px 20px 22px}
 .seg{display:flex;background:rgba(255,255,255,.12);border-radius:22px;padding:3px;flex-shrink:0}
@@ -232,7 +231,7 @@ body.plain .hd-title{display:block}
 .main-sheet{background:#fff;margin-top:-76px;border-radius:2rem 2rem 0 0;box-shadow:0 -6px 18px rgb(15 23 42 / .14);min-height:calc(100dvh - 120px);z-index:5}
 body.plain .main-sheet{background:none;margin-top:0;border-radius:0;box-shadow:none;min-height:0}
 body.plain #u-profile{display:none}
-.hd-pill{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;margin-right:4px;border-radius:999px;background:rgb(255 255 255 / .16);color:#fff;font-family:'Prompt','Sarabun',sans-serif;font-size:13px;font-weight:500;text-decoration:none}
+.hd-pill{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;margin-right:4px;border-radius:999px;background:rgb(255 255 255 / .16);color:#fff;font-family:'Anuphan','Sarabun',sans-serif;font-size:13px;font-weight:500;text-decoration:none}
 .hd-pill:hover{background:rgb(255 255 255 / .26)}
 body.plain .hd-pill{background:rgb(var(--p50));color:rgb(var(--primary))}
 body.plain .hd-art{display:none}
@@ -242,7 +241,7 @@ body.plain .hd-btn:hover{background:rgb(var(--p50));color:rgb(var(--primary))}
 body.plain .hd-sub{color:#64748b}
 body.plain #hello-name{font-size:26px;font-weight:700}
 .bnav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #e2e8f0;z-index:60;padding-bottom:env(safe-area-inset-bottom)}
-.bn{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:10px 0 11px;color:#94a3b8;font-family:'Prompt','Sarabun',sans-serif;font-size:12px;font-weight:500;cursor:pointer;min-width:0}
+.bn{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:10px 0 11px;color:#94a3b8;font-family:'Anuphan','Sarabun',sans-serif;font-size:12px;font-weight:500;cursor:pointer;min-width:0}
 .bn:hover{color:#475569}
 .bn.on{color:rgb(var(--primary))}
 .bn.hidden{display:none}
@@ -251,6 +250,25 @@ body.plain #hello-name{font-size:26px;font-weight:700}
 .th-opt.on{border-color:rgb(var(--primary));background:rgb(var(--p50))}
 .th-sw{display:flex;gap:4px}.th-sw i{width:20px;height:20px;border-radius:50%;display:block}
 @media print{.bnav,.hd-band{display:none!important}}
+/* จอคอม (กว้าง 1024px ขึ้นไป): เมนูล่างกลายเป็นแถบเมนูด้านซ้าย */
+.sb-only{display:none}
+@media (min-width:1024px){
+  .bnav{top:0;right:auto;width:240px;border-top:0;border-right:1px solid #e2e8f0;padding:20px 14px 0;display:flex;flex-direction:column}
+  .bnav.hidden{display:none}
+  .bnav .bn-wrap{max-width:none;margin:0;padding:0;flex-direction:column;justify-content:flex-start;gap:4px}
+  .bn{flex:none;flex-direction:row;justify-content:flex-start;gap:12px;height:46px;padding:0 12px;border-radius:12px;font-size:15px;color:#64748b}
+  .bn:hover:not(.on){background:#f8fafc;color:#334155}
+  .bn.on{background:rgb(var(--p100));font-weight:600}
+  .bn .menu-badge{position:static;order:2;margin-left:auto;min-width:22px;height:22px;font-size:.75rem}
+  .sb-only{display:block}
+  .sb-brand{display:flex;align-items:center;gap:10px;padding:4px 8px 22px}
+  .sb-logo{width:40px;height:40px;border-radius:12px;background:rgb(var(--primary));color:#fff;display:flex;align-items:center;justify-content:center}
+  .sb-lab{font-size:11.5px;font-weight:600;color:#94a3b8;letter-spacing:.6px;padding:6px 12px}
+  .sb-lab.hidden{display:none}
+  .sb-me{margin:auto -14px 0;border-top:1px solid #e2e8f0;padding:14px 20px;display:flex;align-items:center;gap:10px}
+  .sb-av{width:36px;height:36px;border-radius:18px;background:rgb(var(--p100));color:rgb(var(--primary));font-weight:600;font-size:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  #main-app{padding-left:240px;padding-bottom:24px!important}
+}
 </style>
 </head>
 
@@ -579,14 +597,18 @@ body.plain #hello-name{font-size:26px;font-weight:700}
 
 <!-- เมนูล่าง (แบบเดียวกับระบบลงเวลา) -->
 <nav id="bnav" class="bnav hidden" aria-label="เมนูหลัก">
-  <div class="max-w-md mx-auto flex justify-around px-2">
+  <div class="sb-only sb-brand"><span class="sb-logo"><span data-i="calendar" data-c="w-[22px] h-[22px]"></span></span><span><span class="block font-head font-semibold text-[16px] text-slate-800 leading-tight">ระบบการลา</span><span class="block text-xs text-slate-500">รพ.รักษ์สกล</span></span></div>
+  <div class="bn-wrap max-w-md mx-auto flex justify-around px-2">
+    <div class="sb-only sb-lab">เมนู</div>
     <button type="button" id="q-user" class="bn on" onclick="goUser('top')"><span data-i="home" data-c="w-[22px] h-[22px]"></span>หน้าหลัก</button>
     <button type="button" id="q-form" class="bn" onclick="goUser('form')"><span data-i="plus" data-c="w-[22px] h-[22px]"></span>ยื่นลา</button>
     <button type="button" id="q-hist" class="bn" onclick="goUser('hist')"><span data-i="list" data-c="w-[22px] h-[22px]"></span>ประวัติ</button>
+    <div id="sb-lab-mgr" class="sb-only sb-lab hidden" style="margin-top:10px">หัวหน้า / HR</div>
     <button type="button" id="q-hod" class="bn hidden" onclick="switchTab('hod')"><span data-i="check" data-c="w-[22px] h-[22px]"></span><span id="badge-q" class="menu-badge hidden">0</span>อนุมัติ</button>
     <button type="button" id="q-team" class="bn hidden" onclick="switchTab('team')"><span data-i="users" data-c="w-[22px] h-[22px]"></span>แผนก</button>
     <button type="button" id="q-hr" class="bn hidden" onclick="switchTab('hr')"><span data-i="pie" data-c="w-[22px] h-[22px]"></span>HR</button>
   </div>
+  <div class="sb-only sb-me"><span id="sb-av" class="sb-av">--</span><span class="min-w-0"><span id="sb-name" class="block text-sm font-semibold text-slate-800 truncate">--</span><span id="sb-dept" class="block text-xs text-slate-500 truncate">--</span></span></div>
 </nav>
 
 <!-- เลือกสีของแอป (ใช้ร่วมกับระบบลงเวลา) -->
@@ -820,6 +842,7 @@ function onLoginOk(res) {
   $('q-hod').classList.toggle('hidden', !canApprove);
   $('q-hr').classList.toggle('hidden', ['Admin', 'HR'].indexOf(role) < 0);
   $('q-team').classList.toggle('hidden', role !== 'HOD'); // HR/Admin ดูข้อมูลได้ที่หน้า HR อยู่แล้ว
+  $('sb-lab-mgr').classList.toggle('hidden', !['q-hod', 'q-hr', 'q-team'].some(id => !$(id).classList.contains('hidden')));   // หัวข้อกลุ่มในแถบเมนูซ้าย (จอคอม)
   $('login-page').classList.add('hidden');
   ['main-app', 'bnav'].forEach(id => $(id).classList.remove('hidden'));
   renderDashboard();
@@ -920,6 +943,7 @@ function renderDashboard() {
   $('display-dept').textContent = pos(u) === '-' ? '--' : pos(u);
   $('prof-name').textContent = u.name || '--';
   $('avatar-ini').textContent = initials(u.name);
+  $('sb-av').textContent = initials(u.name); $('sb-name').textContent = u.name || '--'; $('sb-dept').textContent = pos(u) === '-' ? '--' : pos(u);   // แถบเมนูซ้าย (จอคอม)
   $('quota-total-remain').textContent = fmtDays(u.total_remain);
   $('u-year').innerHTML = S.years.map(y => opt(y, yLabel(y))).join('');
   $('u-year').value = u.year;
