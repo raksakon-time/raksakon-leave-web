@@ -336,6 +336,27 @@ body.plain #hello-name{font-size:26px;font-weight:600}
 
 /* Kanit (26/12/69) ตัวหนากว่า Anuphan ที่น้ำหนักเดียวกัน: ลดลง 1 ระดับให้โปร่งแบบตัวอย่าง · ไม่แตะหน้าพิมพ์ (Sarabun) */
 body .font-medium:not([style*="Sarabun"] *){font-weight:400} body .font-semibold:not([style*="Sarabun"] *){font-weight:500} body .font-bold:not([style*="Sarabun"] *){font-weight:600} body :is(.font-extrabold,.font-black):not([style*="Sarabun"] *){font-weight:700}
+
+/* ท่าโต้ตอบ (26/12/69 ชุดเดียวกับระบบลงเวลา): ปุ่มยุบเมื่อกด · ปุ่มหมุนแล้วขึ้นติ๊ก · โครงเทาระหว่างรอ · ดึงลงเพื่อโหลดใหม่ · เตือนผิดตรงช่อง */
+button,[role=button],.swal2-styled,a.btn{-webkit-tap-highlight-color:transparent}
+button{transition:scale .12s ease}
+:is(button:not(:disabled),[role=button],.swal2-styled,a.btn):not([data-ld]):active{scale:.97}
+[data-ld],[data-ok]{color:transparent!important;background-image:var(--ld)!important;background-size:var(--lds)!important;background-repeat:var(--ldr)!important;background-position:var(--ldp)!important;pointer-events:none}
+[data-ld] *,[data-ok] *{visibility:hidden!important}
+@keyframes skSh{to{background-position:-150% 0}}
+.sk{background:linear-gradient(90deg,#eef1f6 25%,#f8fafc 50%,#eef1f6 75%);background-size:300% 100%;animation:skSh 1.3s ease-in-out infinite;border-radius:8px;display:block}
+.sk-box{display:none}.sk-on>.sk-box{display:block}.sk-on>:not(.sk-box){display:none!important}
+#main-app input.rt-bad,#main-app select.rt-bad,#main-app input.rt-bad:focus,#login-page input.rt-bad,#login-page input.rt-bad:focus{border-color:#e11d48!important;box-shadow:0 0 0 3px rgb(225 29 72/.14)!important}
+#u-type-pills.rt-bad .type-pill{border-color:#fda4af!important}
+.vh{margin-top:6px;font-size:12.5px;font-weight:500;color:#e11d48;display:flex;gap:6px;align-items:flex-start;animation:vhIn .18s ease-out}
+.vh::before{content:'!';flex:none;width:16px;height:16px;border-radius:50%;background:#e11d48;color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:1px}
+@keyframes vhIn{from{opacity:0;transform:translateY(-3px)}}
+.ptr{position:fixed;left:50%;top:0;z-index:120;width:42px;height:42px;margin-left:-21px;border-radius:50%;background:#fff;box-shadow:0 4px 16px rgba(15,23,42,.16);display:flex;align-items:center;justify-content:center;color:rgb(var(--p600));pointer-events:none;opacity:0;transform:translateY(-46px)}
+.ptr.go{transition:transform .25s cubic-bezier(.2,.8,.2,1),opacity .25s}
+.ptr svg{width:20px;height:20px}
+@keyframes ptrSpin{to{transform:rotate(1turn)}}
+.ptr.spin svg{animation:ptrSpin .7s linear infinite}
+@media (prefers-reduced-motion:reduce){.sk,.vh,.ptr.spin svg{animation:none}button{transition:none}.ptr.go{transition:none}}
 </style>
 </head>
 
@@ -346,6 +367,22 @@ body .font-medium:not([style*="Sarabun"] *){font-weight:400} body .font-semibold
   <div class="bg-white p-8 rounded-[28px] shadow-lg flex flex-col items-center">
     <div class="w-12 h-12 border-4 border-blue-100 border-t-blue-600 rounded-full animate-spin mb-4"></div>
     <p class="font-bold text-slate-700">กำลังประมวลผล...</p>
+  </div>
+</div>
+
+<!-- ดึงลงเพื่อโหลดใหม่ (แอปที่ติดตั้งบนมือถือ) -->
+<div id="ptr" class="ptr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></div>
+<!-- โครงเทาระหว่างเข้าระบบจากปุ่ม "ลางาน" ในแอปลงเวลา -->
+<div id="sk-app" class="hidden min-h-screen bg-white px-5 pt-6" role="status" aria-label="กำลังเข้าสู่ระบบลา">
+  <div class="max-w-[640px] mx-auto">
+    <div class="flex items-center gap-3"><span class="sk w-12 h-12 !rounded-full"></span><div class="flex-1 space-y-2"><span class="sk h-3.5 w-24"></span><span class="sk h-5 w-44"></span></div></div>
+    <div class="mt-6 rounded-[28px] p-5" style="background:rgb(var(--p50))"><span class="sk h-3.5 w-32"></span><span class="sk h-10 w-28 mt-3 !rounded-xl"></span>
+      <div class="grid grid-cols-3 gap-3 mt-5"><span class="sk h-16 !rounded-2xl"></span><span class="sk h-16 !rounded-2xl"></span><span class="sk h-16 !rounded-2xl"></span></div></div>
+    <div class="mt-6 space-y-4"><span class="sk h-4 w-40"></span>
+      <div class="flex items-center gap-3"><span class="sk w-10 h-10 !rounded-full"></span><div class="flex-1 space-y-2"><span class="sk h-3.5 w-3/4"></span><span class="sk h-3 w-1/2"></span></div></div>
+      <div class="flex items-center gap-3"><span class="sk w-10 h-10 !rounded-full"></span><div class="flex-1 space-y-2"><span class="sk h-3.5 w-2/3"></span><span class="sk h-3 w-2/5"></span></div></div>
+      <div class="flex items-center gap-3"><span class="sk w-10 h-10 !rounded-full"></span><div class="flex-1 space-y-2"><span class="sk h-3.5 w-3/5"></span><span class="sk h-3 w-1/3"></span></div></div></div>
+    <span class="sr-only">กำลังเข้าสู่ระบบลา</span>
   </div>
 </div>
 
@@ -806,6 +843,135 @@ const warn = (title, text) => swal({ icon: 'warning', title: title, text: text, 
 const toast = (title, text) => swal({ icon: 'success', title: title, text: text, showConfirmButton: false, timer: 1600 });
 const busy = on => $('loading').classList.toggle('hidden', !on);
 
+/* ---------- ปุ่มหมุนแล้วขึ้นติ๊ก (26/12/69): งานที่เริ่มจากการกดปุ่ม ให้ปุ่มนั้นหมุนแทนหน้าจอโหลดทั้งจอ ----------
+ * นับเฉพาะงานที่เริ่มภายใน 1.5 วิ หลังกดปุ่ม (หรือหลังกดยืนยันในหน้าต่างถาม) · ปุ่มหายไปหรือรอเกิน 8 วิ = ขึ้นหน้าจอโหลดตามเดิม */
+let lastTap = null;
+document.addEventListener('click', e => {
+  const b = e.target.closest && e.target.closest('button, [role=button], a.btn'); if (!b) return;
+  if (b.closest('.swal2-container')) { if (lastTap) lastTap.t = Date.now(); return; }
+  lastTap = { el: b, t: Date.now() };
+}, true);
+document.addEventListener('touchstart', () => {}, { passive: true });   // ให้ :active (ปุ่มยุบ) ทำงานบน iPhone
+const ldSvg = (c, ok) => 'url("data:image/svg+xml,' + encodeURIComponent(ok
+  ? "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='" + c + "' stroke-width='3' stroke-linecap='round' stroke-linejoin='round' stroke-dasharray='22' stroke-dashoffset='22'><animate attributeName='stroke-dashoffset' to='0' dur='.32s' fill='freeze'/></path></svg>"
+  : "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><circle cx='12' cy='12' r='9' fill='none' stroke='" + c + "' stroke-opacity='.3' stroke-width='3'/><path d='M12 3a9 9 0 0 1 9 9' fill='none' stroke='" + c + "' stroke-width='3' stroke-linecap='round'><animateTransform attributeName='transform' type='rotate' from='0 12 12' to='360 12 12' dur='.7s' repeatCount='indefinite'/></path></svg>") + '")';
+const setLd = (b, url, bg) => { const two = bg && bg !== 'none'; b.style.setProperty('--ld', two ? url + ',' + bg : url); b.style.setProperty('--lds', two ? '22px 22px,100% 100%' : '22px 22px'); b.style.setProperty('--ldr', two ? 'no-repeat,no-repeat' : 'no-repeat'); b.style.setProperty('--ldp', two ? 'center,center' : 'center'); };
+function holdBtn() {
+  if (!lastTap || Date.now() - lastTap.t > 1500) return null;
+  const b = lastTap.el; lastTap = null;
+  if (!b.isConnected || !b.offsetParent || b.offsetWidth < 40 || b.closest('[data-nobusy]')) return null;
+  const cs = getComputedStyle(b), m = (cs.color.match(/\d+(\.\d+)?/g) || [0, 0, 0]).map(Number);
+  const h = { b: b, bg: cs.backgroundImage, c: (.299 * m[0] + .587 * m[1] + .114 * m[2]) / 255 > .7 ? '#ffffff' : TV('--p600'), ov: false, t0: Date.now() };
+  setLd(b, ldSvg(h.c), h.bg); b.setAttribute('data-ld', ''); b.setAttribute('aria-busy', 'true');
+  h.iv = setInterval(() => { if (!h.ov && (!b.isConnected || !b.offsetParent || Date.now() - h.t0 > 8000)) { h.ov = true; busy(true); } }, 300);
+  return h;
+}
+function holdEnd(h, ok) {
+  clearInterval(h.iv); if (h.ov) busy(false);
+  const b = h.b; b.removeAttribute('data-ld'); b.removeAttribute('aria-busy');
+  if (ok && b.isConnected && b.offsetParent) { setLd(b, ldSvg(h.c, true), h.bg); b.setAttribute('data-ok', ''); setTimeout(() => b.removeAttribute('data-ok'), 900); }
+}
+/* ---------- โครงเทาระหว่างรอ: แทนหน้าจอโหลดตอนเปิดหน้าอนุมัติ / แผนก / HR ครั้งแรก และตอนเข้าจากแอปลงเวลา ---------- */
+const skRows = n => '<div class="card p-4 sm:p-5 space-y-4" role="status" aria-label="กำลังโหลดข้อมูล"><span class="sk h-4 w-40"></span>' + Array.from({ length: n }, (_, i) =>
+  '<div class="flex items-center gap-3"><span class="sk w-10 h-10 !rounded-full flex-none"></span><div class="flex-1 space-y-2"><span class="sk h-3.5" style="width:' + (78 - i % 3 * 14) + '%"></span><span class="sk h-3" style="width:' + (48 - i % 2 * 12) + '%"></span></div></div>').join('') + '</div>';
+function skShow(el) {
+  if (el === 'app') { $('login-page').classList.add('hidden'); $('sk-app').classList.remove('hidden'); return; }
+  if (!el.querySelector(':scope > .sk-box')) el.insertAdjacentHTML('afterbegin', '<div class="sk-box">' + skRows(5) + '</div>');
+  el.classList.add('sk-on');
+}
+function skHide(el, ok) {
+  if (el === 'app') { $('sk-app').classList.add('hidden'); if (!ok) $('login-page').classList.remove('hidden'); return; }
+  el.classList.remove('sk-on');
+}
+/* ---------- เตือนผิดตรงช่องเลย: ฟอร์มยื่นลา (u) · ฟอร์ม HR (a) · หน้าเข้าสู่ระบบ ---------- */
+const VT = { u: false, a: false };
+function vLeave(p) {
+  const tried = VT[p], v = k => ($(p + '-' + k) || {}).value ? $(p + '-' + k).value.trim() : '', hourly = $(p + '-hourly').checked;
+  const type = v('type'), start = v('start'), end = v('end'), from = v('from'), to = v('to'), m = {};
+  const tm = t => +t.slice(0, 2) * 60 + +t.slice(3, 5), lead = start ? dayDiff(todayISO(), start) : 0;
+  if (p === 'a' && tried && !$('admin-user').value) m.user = 'กรุณาเลือกพนักงาน';
+  if (tried && !type) m.type = 'โปรดเลือกประเภทการลา';
+  if (!start) { if (tried) m.start = 'กรุณาระบุวันที่ลา'; }
+  else if (p === 'u' && type === 'ลากิจ' && lead < 3) m.start = 'ลากิจต้องยื่นล่วงหน้าอย่างน้อย 3 วัน (วันที่เลือกอีก ' + Math.max(0, lead) + ' วัน)';
+  else if (p === 'u' && type === 'ลาพักร้อน' && lead < 30) m.start = 'ลาพักร้อนต้องยื่นล่วงหน้าอย่างน้อย 30 วัน (วันที่เลือกอีก ' + Math.max(0, lead) + ' วัน)';
+  if (!hourly) { if (start && end && end < start) m.end = 'วันที่สิ้นสุดต้องไม่ก่อนวันเริ่มลา'; else if (tried && !end) m.end = 'กรุณาระบุวันที่สิ้นสุด'; }
+  else if (from && to) { const h = (tm(to) - tm(from)) / 60; if (h <= 0) m.time = 'เวลาสิ้นสุดต้องหลังเวลาเริ่ม'; else if (h > 8) m.time = 'ลารายชั่วโมงได้ไม่เกิน 8 ชั่วโมง'; }
+  else if (tried) m.time = 'กรุณาระบุเวลาเริ่มและเวลาสิ้นสุด';
+  if (tried && !v('reason')) m.reason = 'กรุณาระบุเหตุผลประกอบ';
+  if (p === 'u' && type === 'ลาป่วย') {
+    const file = $('u-cert').files[0], oldCert = S.editId && (S.history.find(x => x.id === S.editId) || {}).medical_cert;
+    if (file && file.size > 5 * 1024 * 1024) m.cert = 'ไฟล์ใหญ่เกิน 5MB';
+    else if (tried && !file && !oldCert && formDays() >= 3) m.cert = 'ลาป่วย 3 วันขึ้นไป ต้องแนบใบรับรองแพทย์';
+  }
+  return m;
+}
+function showV(p, m) {
+  const F = { user: ['admin-user'], type: [p === 'u' ? 'u-type-pills' : 'a-type'], start: [p + '-start'], end: [p + '-end'], time: [p + '-from', p + '-to'], reason: [p + '-reason'], cert: ['u-cert'] };
+  Object.keys(F).forEach(k => {
+    const els = F[k].map($).filter(Boolean); if (!els.length) return;
+    els.forEach(el => { el.classList.toggle('rt-bad', !!m[k]); el.setAttribute('aria-invalid', !!m[k]); });
+    // ข้อความใต้ช่อง: ช่วงเวลา = ใต้แถวเวลา · อื่น ๆ = ใต้ช่องนั้น
+    const host = k === 'time' ? els[0].parentElement.parentElement : els[0];
+    let h = $('vh-' + p + '-' + k);
+    if (!m[k]) { if (h) h.remove(); return; }
+    if (!h) { h = document.createElement('p'); h.id = 'vh-' + p + '-' + k; h.className = 'vh'; h.setAttribute('role', 'alert'); host.insertAdjacentElement('afterend', h); }
+    if (h.textContent !== m[k]) h.textContent = m[k];
+  });
+  return Object.keys(m).length;
+}
+const liveV = p => showV(p, vLeave(p));
+function firstBad() { setTimeout(() => { const el = document.querySelector('.vh'); el && el.scrollIntoView({ block: 'center', behavior: 'smooth' }); }, 40); }
+function loginV(show) {
+  const u = $('username'), pw = $('password'), m = { username: show && !u.value.trim() ? 'กรุณากรอกชื่อผู้ใช้งาน' : '', password: show && !pw.value.trim() ? 'กรุณากรอกรหัสผ่าน' : '' };
+  [u, pw].forEach(el => {
+    const t = m[el.id], box = el.closest('.lg-field'); let h = $('vh-' + el.id);
+    el.classList.toggle('rt-bad', !!t); el.setAttribute('aria-invalid', !!t);
+    if (!t) { if (h) h.remove(); return; }
+    if (!h) { h = document.createElement('p'); h.id = 'vh-' + el.id; h.className = 'vh'; h.setAttribute('role', 'alert'); box.insertAdjacentElement('afterend', h); }
+    h.textContent = t;
+  });
+  return !m.username && !m.password;
+}
+/* ---------- ดึงลงเพื่อโหลดใหม่: เฉพาะแอปที่ติดตั้งบนมือถือ (เบราว์เซอร์มีของตัวเองอยู่แล้ว) ---------- */
+function ptrRefresh() {
+  if (!S.token) return Promise.resolve();
+  const jobs = [];
+  if (S.tab && S.tab !== 'user') jobs.push(loadMgr(S.tab, true));
+  else jobs.push(rpc('getMyData', [S.token, +$('u-year').value || S.user.year]).then(res => { if (res && res.success) { S.user = res.user; S.history = res.history; S.years = res.years || S.years; renderDashboard(); } }).catch(() => {}));
+  if (S.canApprove) refreshPending(false);
+  return Promise.all(jobs);
+}
+(function ptrInit() {
+  let sa = false; try { sa = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true; } catch (e) {}
+  if (!sa && !/[?&]ptr=1/.test(location.search)) return;
+  const TH = 70, MAX = 110; let y0 = null, x0 = 0, d = 0, axis = '', busyP = false;
+  const el = () => $('ptr');
+  const draw = (v, go) => { const e = el(); if (!e) return; e.classList.toggle('go', !!go); e.style.opacity = v > 4 ? 1 : 0; e.style.transform = 'translateY(' + (v - 46) + 'px)' + (busyP ? '' : ' rotate(' + v * 3 + 'deg)'); };
+  const scrolled = t => { for (let n = t; n && n !== document.body; n = n.parentElement) if (n.scrollTop > 0) return true; return false; };
+  const blocked = t => !S.token || window.scrollY > 0 || document.querySelector('.swal2-container') || !$('loading').classList.contains('hidden') || (t.closest && t.closest('input, textarea, select, [data-noptr], .hl-row, .sheet')) || scrolled(t)
+    || [...document.querySelectorAll('.fixed.inset-0')].some(x => x.id !== 'loading' && !x.classList.contains('hidden') && x.offsetParent !== null);
+  window.addEventListener('touchstart', e => { if (busyP || e.touches.length !== 1 || blocked(e.target)) { y0 = null; return; } y0 = e.touches[0].clientY; x0 = e.touches[0].clientX; d = 0; axis = ''; }, { passive: true });
+  window.addEventListener('touchmove', e => {
+    if (y0 == null) return;
+    const dy = e.touches[0].clientY - y0, dx = e.touches[0].clientX - x0;
+    if (!axis) { if (Math.abs(dx) < 6 && Math.abs(dy) < 6) return; axis = Math.abs(dy) > Math.abs(dx) && dy > 0 ? 'y' : 'x'; }
+    if (axis !== 'y' || window.scrollY > 0) { y0 = null; draw(0, true); return; }
+    d = Math.min(MAX, Math.max(0, dy) * .5); draw(d);
+    if (e.cancelable) e.preventDefault();
+  }, { passive: false });
+  const end = () => {
+    if (y0 == null) return; y0 = null;
+    if (d < TH) return draw(0, true);
+    busyP = true; const e = el(); e.classList.add('spin'); draw(56, true);
+    e.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 3a9 9 0 1 0 9 9"/></svg>';
+    Promise.all([ptrRefresh(), new Promise(r => setTimeout(r, 700))]).catch(() => {}).then(() => {
+      e.classList.remove('spin'); e.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+      setTimeout(() => { draw(0, true); setTimeout(() => { busyP = false; e.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg>'; }, 260); }, 450);
+    });
+  };
+  window.addEventListener('touchend', end); window.addEventListener('touchcancel', end);
+})();
+
 /**
  * ชั้นเรียกเซิร์ฟเวอร์ (โหมดคู่)
  *  - เปิดจากหน้า Apps Script → google.script.run
@@ -833,18 +999,20 @@ function rpc(fn, args) {
 }
 
 /** เรียกฟังก์ชันฝั่งเซิร์ฟเวอร์: แนบ token อัตโนมัติ, จัดการ error/หมดเวลาให้ที่เดียว */
-function api(fn, args, onOk) {
+function api(fn, args, onOk, sk) {   // sk = แสดงโครงเทาในส่วนนั้นแทนหน้าจอโหลด
   if (!inGAS() && !API_URL) {
     return swal({ icon: 'info', title: 'ยังไม่ได้ตั้งค่า API_URL', text: 'ตั้งค่า API_URL ในไฟล์ index.html เป็นลิงก์ Web app (/exec) ก่อนใช้งานจริง' });
   }
-  busy(true);
+  const h = sk ? null : holdBtn();
+  if (sk) skShow(sk); else if (!h) busy(true);
+  const fin = ok => { if (sk) skHide(sk, ok); else if (h) holdEnd(h, ok); else busy(false); };
   rpc(fn, fn === 'login' || fn === 'ssoLogin' ? args : [S.token].concat(args)).then(res => {
-    busy(false);
+    fin(!!(res && res.success));
     if (res && res.success) return onOk(res);
     if (res && res.expired) { swal({ icon: 'warning', title: 'หมดเวลาการใช้งาน', text: 'กรุณาเข้าสู่ระบบอีกครั้ง' }); return resetSession(); }
     swal({ icon: 'error', title: 'ไม่สำเร็จ', text: (res && res.message) || 'เกิดข้อผิดพลาด' });
   }, err => {
-    busy(false);
+    fin(false);
     const msg = err && err.name === 'AbortError' ? 'เซิร์ฟเวอร์ใช้เวลานานเกินไป กรุณาลองใหม่' : (err && err.message) || 'เชื่อมต่อไม่ได้';
     swal({ icon: 'error', title: 'เชื่อมต่อเซิร์ฟเวอร์ไม่สำเร็จ', text: msg });
   });
@@ -888,6 +1056,10 @@ function init() {
   $('u-type-pills').innerHTML = LEAVE_TYPES.map(t => '<button type="button" role="radio" aria-checked="false" class="type-pill" data-t="' + esc(t) + '" onclick="pickType(this.dataset.t)">' + esc(t) + '</button>').join('');
   ['u-start', 'u-end', 'u-from', 'u-to'].forEach(id => { $(id).addEventListener('change', updateRing); $(id).addEventListener('input', updateRing); });
   document.addEventListener('visibilitychange', () => { if (!document.hidden) refreshPending(false); });
+  ['username', 'password'].forEach(id => $(id).addEventListener('input', () => { if ($('vh-' + id)) loginV(false); }));
+  // เตือนผิดตรงช่องเลย: ตรวจสดทุกครั้งที่แก้ช่องในฟอร์มลา
+  ['u', 'a'].forEach(p => ['type', 'start', 'end', 'from', 'to', 'reason', 'hourly', 'daily'].concat(p === 'u' ? ['cert'] : []).forEach(k => { const el = $(p + '-' + k); if (el) { el.addEventListener('input', () => liveV(p)); el.addEventListener('change', () => liveV(p)); } }));
+  $('admin-user').addEventListener('change', () => liveV('a'));
   $('username').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); $('password').focus(); } });
   $('password').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); handleLogin(); } });
   // มาจากปุ่ม "ลางาน" ในแอปลงเวลา: ?sso=ตั๋ว → เข้าสู่ระบบให้อัตโนมัติ (ตั๋วใช้ได้ครั้งเดียว ลบออกจาก URL ทันที)
@@ -895,7 +1067,7 @@ function init() {
   if (sso) {
     q.delete('sso');
     history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q : '') + location.hash);
-    api('ssoLogin', [sso], onLoginOk);
+    api('ssoLogin', [sso], onLoginOk, 'app');
   }
 }
 
@@ -910,7 +1082,7 @@ function togglePassword() {
 
 function handleLogin() {
   const u = $('username').value.trim(), p = $('password').value.trim();
-  if (!u || !p) return warn('ข้อมูลไม่ครบถ้วน', 'กรุณากรอกชื่อผู้ใช้งานและรหัสผ่าน');
+  if (!loginV(true)) return;   // ข้อความเตือนขึ้นใต้ช่อง
   api('login', [u, p], onLoginOk);
 }
 // เข้าสู่ระบบสำเร็จ (ทั้งกรอกรหัสเอง และเข้าผ่านปุ่ม "ลางาน" ในแอปลงเวลา)
@@ -999,8 +1171,8 @@ function loadMgr(tab, silent) {
     S.leaves = res.data; S.users = res.users || []; S.hrYears = res.years || []; S.curYear = res.year; S.mgrSig = sig;
     return changed;
   };
-  if (!silent) return api('getAllLeavesForHR', [], res => { apply(res); mgrDraw(tab); });
-  rpc('getAllLeavesForHR', [S.token]).then(res => {
+  if (!silent) return api('getAllLeavesForHR', [], res => { apply(res); mgrDraw(tab); }, tab ? $('view-' + tab) : null);
+  return rpc('getAllLeavesForHR', [S.token]).then(res => {
     if (!S.token || !res || !res.success) return;
     if (apply(res) && tab && S.tab === tab) mgrDraw(tab);
   }).catch(() => {});
@@ -1161,6 +1333,7 @@ function toggleFormat(p) {
   $(p + '-hours-wrap').classList.toggle('hidden', !hourly);
   const sl = $(p + '-start-lbl'); if (sl) sl.textContent = hourly ? 'วันที่ลา' : (p === 'u' ? 'เริ่มวันที่' : 'วันเริ่ม');
   if (p === 'u') updateRing();
+  liveV(p);
 }
 
 function toggleCert() {
@@ -1172,7 +1345,7 @@ function toggleCert() {
   updateRing();
 }
 
-function pickType(t) { $('u-type').value = t; toggleCert(); }
+function pickType(t) { $('u-type').value = t; toggleCert(); liveV('u'); }
 
 const RULES = { 'ลาป่วย': 'ลาป่วย 3 วันขึ้นไปต้องแนบใบรับรองแพทย์', 'ลากิจ': 'ลากิจ · ต้องยื่นล่วงหน้าอย่างน้อย 3 วัน', 'ลาพักร้อน': 'ลาพักร้อน · ต้องยื่นล่วงหน้าอย่างน้อย 30 วัน', 'ลากิจอื่นๆ': 'ลากิจอื่นๆ · ไม่นับโควต้า' };
 
@@ -1215,11 +1388,13 @@ function updateRing() {
 }
 
 function resetForm(p) {
+  VT[p] = false;
   ['reason', 'start', 'end', 'from', 'to'].forEach(k => { $(p + '-' + k).value = ''; });
   $(p + '-type').selectedIndex = 0;
   $(p + '-daily').checked = true;
   toggleFormat(p);
   if (p === 'u') { $('u-cert').value = ''; toggleCert(); setEditMode(null); }
+  showV(p, {});
 }
 
 /* ---------- แก้ไขใบลาที่รอพิจารณา (ใช้ฟอร์มยื่นลาเดิม) ---------- */
@@ -1306,6 +1481,7 @@ const readFile = f => new Promise((ok, no) => {
 });
 
 async function submitLeave() {
+  VT.u = true; if (liveV('u')) return firstBad();   // ผิดตรงไหน ขึ้นใต้ช่องนั้น ไม่เด้งหน้าต่าง
   try {
     const f = readLeaveForm('u', true);
     const file = f.type === 'ลาป่วย' ? $('u-cert').files[0] : null;
@@ -1383,6 +1559,7 @@ function hrCancel(id) {
 }
 
 function submitLeaveByAdmin() {
+  VT.a = true; if (liveV('a')) return firstBad();
   try {
     const uid = $('admin-user').value;
     if (!uid) return warn('ข้อมูลไม่ครบ', 'กรุณาเลือกพนักงาน');
