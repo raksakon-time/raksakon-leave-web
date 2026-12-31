@@ -470,8 +470,8 @@ button{transition:scale .12s ease}
         <input type="text" id="username" placeholder="เช่น 1101" autocomplete="username" autocapitalize="characters" autocorrect="off" spellcheck="false">
       </div>
       <button type="button" id="lg-mode1" onclick="lgKb(1, !LG.kb1)" class="mx-auto mt-2 h-9 px-3 rounded-xl text-[13px] text-slate-500">มีตัวอักษร? ใช้แป้นพิมพ์</button>
-      <button type="button" id="lg-next" onclick="lgNext()" class="lg-btn mt-auto" disabled>ถัดไป</button>
-      <div id="lg-pad1" class="lg-pad mt-3 grid grid-cols-3 gap-2.5" style="margin-bottom:max(18px,env(safe-area-inset-bottom))"></div>
+      <button type="button" id="lg-next" onclick="lgNext()" class="lg-btn mt-4 hidden" disabled>ถัดไป</button>
+      <div id="lg-pad1" class="lg-pad mt-auto grid grid-cols-3 gap-2.5" style="margin-bottom:max(18px,env(safe-area-inset-bottom))"></div>
     </section>
     <!-- ขั้น 2: รหัสผ่าน -->
     <section id="lg-s2" class="lg-step absolute inset-0 px-6 flex flex-col lg-off-r" aria-label="กรอกรหัสผ่าน" aria-hidden="true">
@@ -1184,10 +1184,11 @@ function lgPad(id, on) {
     : k === 'del' ? '<button type="button" class="lg-k sm" data-k="del" aria-label="ลบ">' + LG_DEL + '</button>' : '<button type="button" class="lg-k" data-k="' + k + '">' + k + '</button>').join('');
   $(id).onclick = e => { const b = e.target.closest('[data-k]'); if (b) on(b.dataset.k); };
 }
+function lgKey1(k) { if (LG.step !== 1) return; lgKey('username', k, 4); if (k !== 'del' && $('username').value.length === 4) setTimeout(() => { if (LG.step === 1 && $('username').value.length === 4) lgNext(); }, 250); }   // ครบ 4 หลักไปหน้ารหัสผ่านเอง
 function lgKey(f, k, max) { const el = $(f); if (k === 'del') el.value = el.value.slice(0, -1); else if (el.value.length < max) el.value += k; lgDraw(); }
 function lgDraw() {
   const u = $('username').value.trim(), p = $('password').value;
-  const n = Math.max(4, u.length + (u.length >= 4 && u.length < 6 ? 1 : 0));
+  const n = 4;   // รหัสระบบลามี 4 หลัก
   $('lg-boxes').innerHTML = Array.from({ length: n }, (_, i) => '<div class="lg-box' + (i === u.length ? ' cur' : '') + '"' + (n > 5 ? ' style="width:46px"' : '') + '>' + esc(u[i] || '') + '</div>').join('');
   $('lg-boxes').setAttribute('aria-label', 'รหัสพนักงาน ' + (u.split('').join(' ') || 'ว่าง'));
   $('lg-next').disabled = u.length < (LG.kb1 ? 1 : 4);
@@ -1199,8 +1200,8 @@ function lgDraw() {
 }
 function lgKb(step, on) {
   if (step === 1) { LG.kb1 = on; $('lg-abc').classList.toggle('hidden', !on); $('lg-boxes').classList.toggle('hidden', on); $('lg-pad1').classList.toggle('hidden', on);
-    $('lg-mode1').textContent = on ? 'กลับไปแป้นตัวเลข' : 'มีตัวอักษร? ใช้แป้นพิมพ์'; $('lg-next').classList.toggle('mt-auto', !on); $('lg-next').classList.toggle('mt-4', on);
-    if (on) $('username').focus({ preventScroll: true }); else $('username').value = $('username').value.replace(/\D/g, '').slice(0, 6); }
+    $('lg-mode1').textContent = on ? 'กลับไปแป้นตัวเลข' : 'มีตัวอักษร? ใช้แป้นพิมพ์'; $('lg-next').classList.toggle('hidden', !on);
+    if (on) $('username').focus({ preventScroll: true }); else $('username').value = $('username').value.replace(/\D/g, '').slice(0, 4); }
   else { LG.kb2 = on; LG.show = false; $('lg-kb2').classList.toggle('hidden', !on); $('lg-dots').classList.toggle('hidden', on); $('lg-pad2').classList.toggle('hidden', on); $('lg-show').classList.toggle('hidden', on);
     $('lg-mode2').textContent = on ? 'กลับไปแป้นตัวเลข' : 'มีตัวอักษร? ใช้แป้นพิมพ์'; $('lg-go').classList.toggle('mt-auto', !on); $('lg-go').classList.toggle('mt-4', on);
     if (on) $('password').focus({ preventScroll: true }); else $('password').value = $('password').value.replace(/\D/g, ''); }
@@ -1213,12 +1214,12 @@ function lgStep(n) {
 function lgNext() { const u = $('username').value.trim().toUpperCase(); if (!u) return; $('username').value = u; $('lg-id').textContent = u; $('password').value = ''; if (LG.kb2) lgKb(2, false); lgStep(2); lgDraw(); }
 function lgBack() { $('password').value = ''; if (LG.kb2) lgKb(2, false); LG.show = false; lgStep(1); lgDraw(); }
 function lgInit() {
-  lgPad('lg-pad1', k => k === 'abc' ? lgKb(1, true) : lgKey('username', k, 6));
+  lgPad('lg-pad1', k => k === 'abc' ? lgKb(1, true) : lgKey1(k));
   lgPad('lg-pad2', k => k === 'abc' ? lgKb(2, true) : lgKey('password', k, 20));
   $('username').addEventListener('input', lgDraw); $('password').addEventListener('input', lgDraw);
   document.addEventListener('keydown', e => {
     if ($('login-page').classList.contains('hidden')) return;
-    if (LG.step === 1 && !LG.kb1) { if (/^\d$/.test(e.key)) lgKey('username', e.key, 6); else if (e.key === 'Backspace') lgKey('username', 'del'); else if (e.key === 'Enter' && !$('lg-next').disabled) lgNext(); }
+    if (LG.step === 1 && !LG.kb1) { if (/^\d$/.test(e.key)) lgKey1(e.key); else if (e.key === 'Backspace') lgKey1('del'); else if (e.key === 'Enter' && !$('lg-next').disabled) lgNext(); }
     else if (LG.step === 2 && !LG.kb2) { if (/^\d$/.test(e.key)) lgKey('password', e.key, 20); else if (e.key === 'Backspace') lgKey('password', 'del'); else if (e.key === 'Enter') handleLogin(); }
   });
   lgDraw();
