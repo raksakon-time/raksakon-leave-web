@@ -470,7 +470,7 @@ button{transition:scale .12s ease}
         <input type="text" id="username" placeholder="เช่น 1101" autocomplete="username" autocapitalize="characters" autocorrect="off" spellcheck="false">
       </div>
       <button type="button" id="lg-mode1" onclick="lgKb(1, !LG.kb1)" class="mx-auto mt-2 h-9 px-3 rounded-xl text-[13px] text-slate-500">มีตัวอักษร? ใช้แป้นพิมพ์</button>
-      <button type="button" id="lg-next" onclick="lgNext()" class="lg-btn mt-4 hidden" disabled>ถัดไป</button>
+      <button type="button" id="lg-next" onclick="lgNext()" class="lg-btn mt-4" style="display:none" disabled>ถัดไป</button>
       <div id="lg-pad1" class="lg-pad mt-auto grid grid-cols-3 gap-2.5" style="margin-bottom:max(18px,env(safe-area-inset-bottom))"></div>
     </section>
     <!-- ขั้น 2: รหัสผ่าน -->
@@ -1200,7 +1200,7 @@ function lgDraw() {
 }
 function lgKb(step, on) {
   if (step === 1) { LG.kb1 = on; $('lg-abc').classList.toggle('hidden', !on); $('lg-boxes').classList.toggle('hidden', on); $('lg-pad1').classList.toggle('hidden', on);
-    $('lg-mode1').textContent = on ? 'กลับไปแป้นตัวเลข' : 'มีตัวอักษร? ใช้แป้นพิมพ์'; $('lg-next').classList.toggle('hidden', !on);
+    $('lg-mode1').textContent = on ? 'กลับไปแป้นตัวเลข' : 'มีตัวอักษร? ใช้แป้นพิมพ์'; $('lg-next').style.display = on ? '' : 'none';
     if (on) $('username').focus({ preventScroll: true }); else $('username').value = $('username').value.replace(/\D/g, '').slice(0, 4); }
   else { LG.kb2 = on; LG.show = false; $('lg-kb2').classList.toggle('hidden', !on); $('lg-dots').classList.toggle('hidden', on); $('lg-pad2').classList.toggle('hidden', on); $('lg-show').classList.toggle('hidden', on);
     $('lg-mode2').textContent = on ? 'กลับไปแป้นตัวเลข' : 'มีตัวอักษร? ใช้แป้นพิมพ์'; $('lg-go').classList.toggle('mt-auto', !on); $('lg-go').classList.toggle('mt-4', on);
