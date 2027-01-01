@@ -471,7 +471,7 @@ button{transition:scale .12s ease}
       </div>
       <button type="button" id="lg-mode1" onclick="lgKb(1, !LG.kb1)" class="mx-auto mt-2 h-9 px-3 rounded-xl text-[13px] text-slate-500">มีตัวอักษร? ใช้แป้นพิมพ์</button>
       <button type="button" id="lg-next" onclick="lgNext()" class="lg-btn mt-4" style="display:none" disabled>ถัดไป</button>
-      <div id="lg-pad1" class="lg-pad mt-auto grid grid-cols-3 gap-2.5" style="margin-bottom:max(18px,env(safe-area-inset-bottom))"></div>
+      <div id="lg-pad1" class="lg-pad mt-auto md:mt-8 grid grid-cols-3 gap-2.5" style="margin-bottom:max(18px,env(safe-area-inset-bottom))"></div>
     </section>
     <!-- ขั้น 2: รหัสผ่าน -->
     <section id="lg-s2" class="lg-step absolute inset-0 px-6 flex flex-col lg-off-r" aria-label="กรอกรหัสผ่าน" aria-hidden="true">
@@ -491,7 +491,7 @@ button{transition:scale .12s ease}
         <button type="button" id="lg-show" onclick="LG.show=!LG.show;lgDraw()" class="h-9 px-3 rounded-xl text-[13px] text-slate-500">แสดงรหัส</button>
         <button type="button" id="lg-mode2" onclick="lgKb(2, !LG.kb2)" class="h-9 px-3 rounded-xl text-[13px] text-slate-500">มีตัวอักษร? ใช้แป้นพิมพ์</button>
       </div>
-      <button type="button" id="lg-go" onclick="handleLogin()" class="lg-btn mt-auto" disabled>เข้าสู่ระบบ</button>
+      <button type="button" id="lg-go" onclick="handleLogin()" class="lg-btn mt-auto md:mt-6" disabled>เข้าสู่ระบบ</button>
       <div id="lg-pad2" class="lg-pad mt-3 grid grid-cols-3 gap-2" style="margin-bottom:max(16px,env(safe-area-inset-bottom))"></div>
     </section>
   </div>
