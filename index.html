@@ -186,7 +186,7 @@ input[type=file]::file-selector-button{margin-right:14px;padding:8px 18px;border
 @media (max-height:720px){#login-page #lg-pad1 .lg-k{height:52px}#login-page #lg-pad2 .lg-k{height:50px}#login-page .lg-av{width:64px!important;height:64px!important}#login-page.pl-auto #lg-go:not(.kb){display:none}#login-page.pl-auto #lg-pad2{margin-top:auto}}
 @media (min-width:768px){#login-page.pl-auto #lg-go:not(.kb){display:none}}
 #login-page.pl-auto #lg-go:not(.kb){visibility:hidden}
-#login-page .lg-pill{height:46px;padding:0 14px;border-radius:9999px;border:1.5px solid #e2e8f0;background:#fff;font-size:16px;color:#334155;white-space:nowrap}
+#login-page .lg-pill{height:36px;padding:0 12px;border-radius:9999px;border:1px solid #e2e8f0;background:#fff;font-size:14px;color:#475569;white-space:nowrap}
 .lg-shake{animation:lgShake .4s}
 @keyframes lgShake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
 
@@ -511,7 +511,7 @@ button{transition:scale .12s ease}
         <div class="lg-av w-[84px] h-[84px] rounded-full flex items-center justify-center border-[3px] border-white shadow" style="background:rgb(var(--p100));color:rgb(var(--p600))" data-i="user" data-c="w-10 h-10" aria-hidden="true"></div>
         <button type="button" onclick="lgBack()" class="mt-3 h-10 px-4 rounded-full bg-slate-100 text-[16px] text-slate-700">รหัส <span id="lg-id"></span> · เปลี่ยน</button>
       </div>
-      <p id="lg-pwl" class="text-[20px] font-medium text-slate-700 text-center" style="margin-top:min(24px,2.6dvh)">กดรหัสผ่าน</p>
+      <p id="lg-pwl" class="text-[20px] font-medium text-slate-700 text-center" style="margin-top:min(24px,2.6dvh)">ใส่รหัสผ่าน : PIN</p>
       <div id="lg-dots" class="h-10 mt-3 flex items-center justify-center gap-[22px]" role="status" aria-live="polite"></div>
       <div id="lg-kb2" class="lg-field pw hidden mt-2">
         <span class="lg-ico" data-i="lock" data-c="w-5 h-5"></span>
@@ -1235,7 +1235,7 @@ function lgKb(step, on) {
     $('lg-mode1').textContent = on ? 'กลับไปแป้นตัวเลข' : 'มีตัวอักษร? ใช้แป้นพิมพ์'; $('lg-next').style.display = on ? '' : 'none';
     if (on) $('username').focus({ preventScroll: true }); else $('username').value = $('username').value.replace(/\D/g, '').slice(0, 4); }
   else { LG.kb2 = on; LG.show = false; $('lg-kb2').classList.toggle('hidden', !on); $('lg-dots').classList.toggle('hidden', on); $('lg-pad2').classList.toggle('hidden', on); $('lg-show').classList.toggle('hidden', on);
-    $('lg-mode2').textContent = on ? 'กลับไปแป้นตัวเลข' : 'มีตัวอักษร? ใช้แป้นพิมพ์'; $('lg-go').classList.toggle('mt-auto', !on); $('lg-go').classList.toggle('mt-4', on); $('lg-go').classList.toggle('kb', on); $('lg-pwl').textContent = on ? 'พิมพ์รหัสผ่าน' : 'กดรหัสผ่าน';
+    $('lg-mode2').textContent = on ? 'กลับไปแป้นตัวเลข' : 'มีตัวอักษร? ใช้แป้นพิมพ์'; $('lg-go').classList.toggle('mt-auto', !on); $('lg-go').classList.toggle('mt-4', on); $('lg-go').classList.toggle('kb', on); $('lg-pwl').textContent = on ? 'ใส่รหัสผ่าน' : 'ใส่รหัสผ่าน : PIN';
     if (on) $('password').focus({ preventScroll: true }); else $('password').value = $('password').value.replace(/\D/g, ''); }
   lgDraw();
 }
