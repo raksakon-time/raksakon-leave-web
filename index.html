@@ -177,12 +177,16 @@ input[type=file]::file-selector-button{margin-right:14px;padding:8px 18px;border
 #login-page .lg-off-r{transform:translateX(100%);opacity:0;pointer-events:none}
 #login-page .lg-box{width:56px;height:64px;border:1.5px solid #e2e8f0;border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:600;color:#1e293b;background:#fff;transition:border-color .15s,box-shadow .15s}
 #login-page .lg-box.cur{border-color:rgb(var(--primary));box-shadow:0 0 0 4px rgb(var(--primary) / .1)}
-#login-page .lg-dot{width:16px;height:16px;border-radius:50%;border:2px solid #cbd5e1}
+#login-page .lg-dot{width:24px;height:24px;border-radius:50%;border:2.5px solid #cbd5e1}
 #login-page .lg-dot.on{background:rgb(var(--primary));border-color:rgb(var(--primary))}
-#login-page .lg-k{height:60px;border-radius:20px;background:#f8fafc;font-size:26px;font-weight:400;color:#1e293b;transition:transform .1s,background .1s;user-select:none;-webkit-user-select:none}
+#login-page .lg-k{height:62px;border-radius:20px;background:#f8fafc;font-size:30px;font-weight:400;color:#1e293b;transition:transform .1s,background .1s;user-select:none;-webkit-user-select:none}
 #login-page .lg-k:active{background:rgb(var(--primary) / .1);transform:scale(.95)}
 #login-page .lg-k.sm{background:transparent;font-size:14px;color:#64748b;display:flex;align-items:center;justify-content:center}
 #login-page #lg-pad2 .lg-k{height:56px}
+@media (max-height:720px){#login-page #lg-pad1 .lg-k{height:52px}#login-page #lg-pad2 .lg-k{height:50px}#login-page .lg-av{width:64px!important;height:64px!important}#login-page.pl-auto #lg-go:not(.kb){display:none}#login-page.pl-auto #lg-pad2{margin-top:auto}}
+@media (min-width:768px){#login-page.pl-auto #lg-go:not(.kb){display:none}}
+#login-page.pl-auto #lg-go:not(.kb){visibility:hidden}
+#login-page .lg-pill{height:46px;padding:0 14px;border-radius:9999px;border:1.5px solid #e2e8f0;background:#fff;font-size:16px;color:#334155;white-space:nowrap}
 .lg-shake{animation:lgShake .4s}
 @keyframes lgShake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
 
@@ -486,17 +490,17 @@ button{transition:scale .12s ease}
       <div class="absolute top-9 right-7 w-14 h-14 rounded-[20px] flex items-center justify-center text-white" style="background:rgb(var(--p600));box-shadow:0 10px 24px rgb(var(--p600) / .3)" aria-hidden="true">
         <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="7" width="16" height="13" rx="3"/><path d="M9 7V5a2 2 0 012-2h2a2 2 0 012 2v2M4 12h16M8 20v1M16 20v1"/></svg>
       </div>
-      <h1 class="text-[28px] leading-tight font-bold" style="color:#1e293b;margin-top:min(110px,14dvh)">รักษ์สกล Leave</h1>
-      <p class="mt-1 text-[15px]" style="color:#64748b">เข้าสู่ระบบเพื่อยื่นและติดตามการลา</p>
-      <div class="flex gap-2 mt-3"><a href="https://raksakon-time.github.io/hr/" class="h-9 px-3 rounded-full bg-slate-50 text-slate-600 text-[13px] font-medium flex items-center justify-center gap-2 hover:bg-slate-100 transition-colors" style="text-decoration:none"><span class="text-primary" data-i="clock" data-c="w-5 h-5"></span>ระบบลงเวลา</a>
-      <button type="button" onclick="openTheme()" class="h-9 px-3 rounded-full bg-slate-50 text-slate-600 text-[13px] font-medium flex items-center justify-center gap-2 hover:bg-slate-100 transition-colors"><span class="text-primary" data-i="palette" data-c="w-5 h-5"></span>ธีมสี</button></div>
-      <p class="text-sm font-semibold text-slate-700 text-center" style="margin:min(28px,3.5dvh) 0 12px">กรอกรหัสพนักงาน</p>
+      <h1 class="text-[32px] leading-tight font-semibold" style="color:#1e293b;margin-top:min(110px,14dvh)">รักษ์สกล Leave</h1>
+      <p class="mt-1 text-[18px]" style="color:#64748b">เข้าสู่ระบบเพื่อยื่นและติดตามการลา</p>
+      <div class="flex gap-2 mt-3"><a href="https://raksakon-time.github.io/hr/" class="h-10 px-4 rounded-full bg-slate-50 text-slate-700 text-[16px] font-medium flex items-center justify-center gap-2 hover:bg-slate-100 transition-colors" style="text-decoration:none"><span class="text-primary" data-i="clock" data-c="w-5 h-5"></span>ระบบลงเวลา</a>
+      <button type="button" onclick="openTheme()" class="h-10 px-4 rounded-full bg-slate-50 text-slate-700 text-[16px] font-medium flex items-center justify-center gap-2 hover:bg-slate-100 transition-colors"><span class="text-primary" data-i="palette" data-c="w-5 h-5"></span>ธีมสี</button></div>
+      <p class="text-[19px] font-medium text-slate-700 text-center" style="margin:min(34px,4dvh) 0 14px">ใส่รหัสพนักงาน</p>
       <div id="lg-boxes" class="flex gap-3 justify-center" role="status" aria-live="polite"></div>
       <div id="lg-abc" class="lg-field hidden">
         <span class="lg-ico" data-i="badge" data-c="w-5 h-5"></span>
         <input type="text" id="username" placeholder="เช่น 1101" autocomplete="username" autocapitalize="characters" autocorrect="off" spellcheck="false">
       </div>
-      <button type="button" id="lg-mode1" onclick="lgKb(1, !LG.kb1)" class="mx-auto mt-2 h-9 px-3 rounded-xl text-[13px] text-slate-500">มีตัวอักษร? ใช้แป้นพิมพ์</button>
+      <button type="button" id="lg-mode1" onclick="lgKb(1, !LG.kb1)" class="lg-pill mx-auto mt-4">มีตัวอักษร? ใช้แป้นพิมพ์</button>
       <button type="button" id="lg-next" onclick="lgNext()" class="lg-btn mt-4" style="display:none" disabled>ถัดไป</button>
       <div id="lg-pad1" class="lg-pad mt-auto md:mt-8 grid grid-cols-3 gap-2.5" style="margin-bottom:max(18px,env(safe-area-inset-bottom))"></div>
     </section>
@@ -504,22 +508,22 @@ button{transition:scale .12s ease}
     <section id="lg-s2" class="lg-step absolute inset-0 px-6 flex flex-col lg-off-r" aria-label="กรอกรหัสผ่าน" aria-hidden="true">
       <button type="button" onclick="lgBack()" aria-label="กลับไปแก้รหัสพนักงาน" class="w-11 h-11 rounded-full border border-slate-200 bg-white text-slate-700 flex items-center justify-center shrink-0" style="margin-top:min(22px,2.5dvh)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg></button>
       <div class="flex flex-col items-center text-center -mt-2">
-        <div class="w-[72px] h-[72px] rounded-full flex items-center justify-center border-[3px] border-white shadow" style="background:rgb(var(--p100));color:rgb(var(--p600))" data-i="user" data-c="w-8 h-8" aria-hidden="true"></div>
-        <button type="button" onclick="lgBack()" class="mt-3 h-8 px-3 rounded-full bg-slate-100 text-[13px] text-slate-600">รหัส <span id="lg-id"></span> · เปลี่ยน</button>
+        <div class="lg-av w-[84px] h-[84px] rounded-full flex items-center justify-center border-[3px] border-white shadow" style="background:rgb(var(--p100));color:rgb(var(--p600))" data-i="user" data-c="w-10 h-10" aria-hidden="true"></div>
+        <button type="button" onclick="lgBack()" class="mt-3 h-10 px-4 rounded-full bg-slate-100 text-[16px] text-slate-700">รหัส <span id="lg-id"></span> · เปลี่ยน</button>
       </div>
-      <p class="mt-4 text-sm font-semibold text-slate-700 text-center">กรอกรหัสผ่าน</p>
-      <div id="lg-dots" class="h-10 mt-2 flex items-center justify-center gap-3.5" role="status" aria-live="polite"></div>
+      <p id="lg-pwl" class="text-[20px] font-medium text-slate-700 text-center" style="margin-top:min(24px,2.6dvh)">กดรหัสผ่าน</p>
+      <div id="lg-dots" class="h-10 mt-3 flex items-center justify-center gap-[22px]" role="status" aria-live="polite"></div>
       <div id="lg-kb2" class="lg-field pw hidden mt-2">
         <span class="lg-ico" data-i="lock" data-c="w-5 h-5"></span>
         <input type="password" id="password" placeholder="พิมพ์รหัสผ่าน" autocomplete="current-password">
         <button type="button" id="eye" onclick="togglePassword()" class="btn-icon absolute right-2 top-2" style="width:44px;height:44px" aria-label="แสดงหรือซ่อนรหัสผ่าน"></button>
       </div>
-      <div class="flex justify-center gap-1 mt-1">
-        <button type="button" id="lg-show" onclick="LG.show=!LG.show;lgDraw()" class="h-9 px-3 rounded-xl text-[13px] text-slate-500">แสดงรหัส</button>
-        <button type="button" id="lg-mode2" onclick="lgKb(2, !LG.kb2)" class="h-9 px-3 rounded-xl text-[13px] text-slate-500">มีตัวอักษร? ใช้แป้นพิมพ์</button>
+      <div class="flex justify-center gap-2 mt-3">
+        <button type="button" id="lg-show" onclick="LG.show=!LG.show;lgDraw()" class="lg-pill">แสดงรหัส</button>
+        <button type="button" id="lg-mode2" onclick="lgKb(2, !LG.kb2)" class="lg-pill">มีตัวอักษร? ใช้แป้นพิมพ์</button>
       </div>
       <button type="button" id="lg-go" onclick="handleLogin()" class="lg-btn mt-auto md:mt-6" disabled>เข้าสู่ระบบ</button>
-      <div id="lg-pad2" class="lg-pad mt-3 grid grid-cols-3 gap-2" style="margin-bottom:max(16px,env(safe-area-inset-bottom))"></div>
+      <div id="lg-pad2" data-nobusy class="lg-pad mt-3 grid grid-cols-3 gap-2" style="margin-bottom:max(16px,env(safe-area-inset-bottom))"></div>
     </section>
   </div>
 </div>
@@ -1205,7 +1209,7 @@ function handleLogin() {
   api('login', [u, p], onLoginOk, null, () => { $('password').value = ''; lgDraw(); const d = $(LG.kb2 ? 'lg-kb2' : 'lg-dots'); d.classList.remove('lg-shake'); void d.offsetWidth; d.classList.add('lg-shake'); });
 }
 /* ---------- หน้าเข้าสู่ระบบแบบแป้นตัวเลข (01/01/70 เหมือนระบบลงเวลา) · ค่าเก็บใน #username / #password ตามเดิม ---------- */
-const LG = { step: 1, kb1: false, kb2: false, show: false };
+const LG = { step: 1, kb1: false, kb2: false, show: false, pl: 0 };   // pl = จำนวนหลักรหัสผ่าน (ถ้าเซิร์ฟเวอร์บอก) กดครบ = เข้าสู่ระบบเอง
 const LG_DEL = '<svg width="28" height="22" viewBox="0 0 28 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M9 2h16a1 1 0 011 1v16a1 1 0 01-1 1H9l-7-9z"/><path d="M13 7l7 8M20 7l-7 8"/></svg>';
 function lgPad(id, on) {
   $(id).innerHTML = ['1', '2', '3', '4', '5', '6', '7', '8', '9', 'abc', '0', 'del'].map(k => k === 'abc' ? '<button type="button" class="lg-k sm" data-k="abc" aria-label="ใช้แป้นพิมพ์">ABC</button>'
@@ -1220,8 +1224,8 @@ function lgDraw() {
   $('lg-boxes').innerHTML = Array.from({ length: n }, (_, i) => '<div class="lg-box' + (i === u.length ? ' cur' : '') + '"' + (n > 5 ? ' style="width:46px"' : '') + '>' + esc(u[i] || '') + '</div>').join('');
   $('lg-boxes').setAttribute('aria-label', 'รหัสพนักงาน ' + (u.split('').join(' ') || 'ว่าง'));
   $('lg-next').disabled = u.length < (LG.kb1 ? 1 : 4);
-  $('lg-dots').innerHTML = LG.show && p ? '<span class="text-[26px] font-semibold tracking-[6px] text-slate-800">' + esc(p) + '</span>'
-    : Array.from({ length: Math.max(4, p.length) }, (_, i) => '<span class="lg-dot' + (i < p.length ? ' on' : '') + '"></span>').join('');
+  $('lg-dots').innerHTML = LG.show && p ? '<span class="text-[30px] font-semibold tracking-[8px] text-slate-800">' + esc(p) + '</span>'
+    : Array.from({ length: LG.pl || Math.max(4, p.length) }, (_, i) => '<span class="lg-dot' + (i < p.length ? ' on' : '') + '"></span>').join('');
   $('lg-dots').setAttribute('aria-label', 'กรอกรหัสผ่านแล้ว ' + p.length + ' ตัว');
   $('lg-show').textContent = LG.show ? 'ซ่อนรหัส' : 'แสดงรหัส';
   $('lg-go').disabled = !p;
@@ -1231,7 +1235,7 @@ function lgKb(step, on) {
     $('lg-mode1').textContent = on ? 'กลับไปแป้นตัวเลข' : 'มีตัวอักษร? ใช้แป้นพิมพ์'; $('lg-next').style.display = on ? '' : 'none';
     if (on) $('username').focus({ preventScroll: true }); else $('username').value = $('username').value.replace(/\D/g, '').slice(0, 4); }
   else { LG.kb2 = on; LG.show = false; $('lg-kb2').classList.toggle('hidden', !on); $('lg-dots').classList.toggle('hidden', on); $('lg-pad2').classList.toggle('hidden', on); $('lg-show').classList.toggle('hidden', on);
-    $('lg-mode2').textContent = on ? 'กลับไปแป้นตัวเลข' : 'มีตัวอักษร? ใช้แป้นพิมพ์'; $('lg-go').classList.toggle('mt-auto', !on); $('lg-go').classList.toggle('mt-4', on);
+    $('lg-mode2').textContent = on ? 'กลับไปแป้นตัวเลข' : 'มีตัวอักษร? ใช้แป้นพิมพ์'; $('lg-go').classList.toggle('mt-auto', !on); $('lg-go').classList.toggle('mt-4', on); $('lg-go').classList.toggle('kb', on); $('lg-pwl').textContent = on ? 'พิมพ์รหัสผ่าน' : 'กดรหัสผ่าน';
     if (on) $('password').focus({ preventScroll: true }); else $('password').value = $('password').value.replace(/\D/g, ''); }
   lgDraw();
 }
@@ -1239,16 +1243,21 @@ function lgStep(n) {
   LG.step = n; $('lg-s1').classList.toggle('lg-off-l', n !== 1); $('lg-s2').classList.toggle('lg-off-r', n !== 2);
   $('lg-s1').setAttribute('aria-hidden', n !== 1); $('lg-s2').setAttribute('aria-hidden', n !== 2);
 }
-function lgNext() { const u = $('username').value.trim().toUpperCase(); if (!u) return; $('username').value = u; $('lg-id').textContent = u; $('password').value = ''; if (LG.kb2) lgKb(2, false); lgStep(2); lgDraw(); }
-function lgBack() { $('password').value = ''; if (LG.kb2) lgKb(2, false); LG.show = false; lgStep(1); lgDraw(); }
+function lgNext() { const u = $('username').value.trim().toUpperCase(); if (!u) return; $('username').value = u; $('lg-id').textContent = u; $('password').value = ''; if (LG.kb2) lgKb(2, false); lgSetPl(0); lgStep(2); lgDraw(); lgAskPl(u); }
+// 01/01/70: ถามจำนวนหลักรหัสผ่านจากเซิร์ฟเวอร์ (ไม่ส่งรหัสผ่านกลับมา) · กดครบ = เข้าสู่ระบบเอง เหมือนระบบลงเวลา · เซิร์ฟเวอร์ยังไม่รองรับ = กดปุ่มเข้าสู่ระบบเหมือนเดิม
+function lgSetPl(n) { LG.pl = n > 0 && n <= 12 ? n : 0; $('login-page').classList.toggle('pl-auto', !!LG.pl); }
+function lgAskPl(u) { if (!inGAS() && !API_URL) return; rpc('pinLen', [u]).then(r => { if (LG.step !== 2 || $('username').value !== u) return; lgSetPl(r && r.success ? +r.n || 0 : 0); lgDraw(); lgAuto(); }, () => {}); }
+function lgAuto() { if (LG.step === 2 && !LG.kb2 && LG.pl && $('password').value.length === LG.pl && !S.token) handleLogin(); }
+function lgKey2(k) { if (LG.step !== 2) return; const p = $('password').value; if (k !== 'del' && LG.pl && p.length >= LG.pl) return; lgKey('password', k, 20); if (k !== 'del') setTimeout(lgAuto, 120); }
+function lgBack() { $('password').value = ''; if (LG.kb2) lgKb(2, false); LG.show = false; lgSetPl(0); lgStep(1); lgDraw(); }
 function lgInit() {
   lgPad('lg-pad1', k => k === 'abc' ? lgKb(1, true) : lgKey1(k));
-  lgPad('lg-pad2', k => k === 'abc' ? lgKb(2, true) : lgKey('password', k, 20));
+  lgPad('lg-pad2', k => k === 'abc' ? lgKb(2, true) : lgKey2(k));
   $('username').addEventListener('input', lgDraw); $('password').addEventListener('input', lgDraw);
   document.addEventListener('keydown', e => {
     if ($('login-page').classList.contains('hidden')) return;
     if (LG.step === 1 && !LG.kb1) { if (/^\d$/.test(e.key)) lgKey1(e.key); else if (e.key === 'Backspace') lgKey1('del'); else if (e.key === 'Enter' && !$('lg-next').disabled) lgNext(); }
-    else if (LG.step === 2 && !LG.kb2) { if (/^\d$/.test(e.key)) lgKey('password', e.key, 20); else if (e.key === 'Backspace') lgKey('password', 'del'); else if (e.key === 'Enter') handleLogin(); }
+    else if (LG.step === 2 && !LG.kb2) { if (/^\d$/.test(e.key)) lgKey2(e.key); else if (e.key === 'Backspace') lgKey('password', 'del'); else if (e.key === 'Enter') handleLogin(); }
   });
   lgDraw();
 }
