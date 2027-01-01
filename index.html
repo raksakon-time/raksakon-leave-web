@@ -16,7 +16,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="application-name" content="RSleave">
 <!-- ธีมสีเดียวกับระบบลงเวลา (เก็บใน localStorage 'rt_theme' ใช้ร่วมกันเมื่อเปิดจาก raksakon-time.github.io) -->
-<script>(function(){var t='pink';try{t=localStorage.getItem('rt_theme')==='navy'?'navy':'pink'}catch(e){}document.documentElement.setAttribute('data-theme',t);var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='navy'?'#2A3C76':'#db2777'})();</script>
+<script>(function(){var t='pink',C={pink:'#db2777',navy:'#2A3C76',bank:'#1E36A8'};try{var v=localStorage.getItem('rt_theme');if(C[v])t=v}catch(e){}document.documentElement.setAttribute('data-theme',t);var m=document.querySelector('meta[name=theme-color]');if(m)m.content=C[t]})();</script>
 <script src="https://cdn.tailwindcss.com/3.4.17"></script>
 <script>(function(){var sc=function(k){var o={};[50,100,200,300,400,500,600,700,800,900].forEach(function(n){o[n]='rgb(var(--'+k+n+') / <alpha-value>)'});return o};tailwind.config={theme:{extend:{colors:{blue:sc('p'),pink:sc('p'),rose:sc('r'),primary:'rgb(var(--primary) / <alpha-value>)',secondary:'rgb(var(--secondary) / <alpha-value>)'}}}}})();</script>
 <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&family=Sarabun:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -33,6 +33,10 @@ html[data-theme="navy"]{--primary:42 60 118;--secondary:214 57 63;
 --p50:243 245 251;--p100:232 236 247;--p200:211 218 238;--p300:182 195 230;--p400:137 160 207;--p500:91 115 179;--p600:42 60 118;--p700:36 52 104;--p800:31 44 88;--p900:24 35 74;
 --r50:255 241 241;--r100:255 227 228;--r200:255 201 203;--r300:255 163 166;--r400:254 105 110;--r500:240 73 79;--r600:214 57 63;--r700:184 45 51;--r800:165 38 43;--r900:143 29 33;
 --hd-top:#25356C;--hd-bot:#3A4F9A;--hd-far:#3B509C;--hd-body:#4B61AA;--hd-wing:#4558A0;--hd-win:#8EA2D6;--hd-acc:#FE696E;--hd-p1:#89A0CF;--hd-p2:#B6C3E6}
+html[data-theme="bank"]{--primary:30 54 168;--secondary:217 69 45;
+--p50:242 245 253;--p100:228 234 251;--p200:201 212 246;--p300:161 179 239;--p400:110 137 230;--p500:66 99 222;--p600:30 54 168;--p700:25 45 142;--p800:22 37 122;--p900:20 32 107;
+--r50:255 244 241;--r100:255 230 224;--r200:255 204 193;--r300:255 167 150;--r400:255 122 98;--r500:240 88 63;--r600:217 69 45;--r700:196 66 45;--r800:160 54 38;--r900:128 44 32;
+--hd-top:#14206B;--hd-bot:#2A4BDB;--hd-far:#2440C0;--hd-body:#3A5BE0;--hd-wing:#3453D4;--hd-win:#A9BBF2;--hd-acc:#FF6B52;--hd-p1:#8FA6EE;--hd-p2:#C9D4F6}
 :root{
   /* สีชุดเดียวกับระบบลงเวลา (ชมพู / น้ำเงินกรมท่า ตามที่เลือก) */
   --p:rgb(var(--primary));
@@ -805,6 +809,7 @@ button{transition:scale .12s ease}
     <p class="text-sm text-slate-600">ใช้ชุดสีเดียวกับระบบลงเวลา เลือกแล้วเปลี่ยนทั้งสองระบบในเครื่องนี้</p>
     <button type="button" class="th-opt" data-th="pink" onclick="applyTheme('pink')"><span class="th-sw"><i style="background:#db2777"></i><i style="background:#9d174d"></i><i style="background:#fce7f3"></i></span><span><span class="block font-bold text-slate-800">ชมพู (แบบเดิม)</span><span class="block text-xs text-slate-500">โทนอบอุ่น ชมพูกุหลาบ</span></span></button>
     <button type="button" class="th-opt" data-th="navy" onclick="applyTheme('navy')"><span class="th-sw"><i style="background:#2A3C76"></i><i style="background:#D6393F"></i><i style="background:#E8ECF7"></i></span><span><span class="block font-bold text-slate-800">น้ำเงินกรมท่า + แดงปะการัง</span><span class="block text-xs text-slate-500">โทนทางการ สไตล์องค์กรการแพทย์</span></span></button>
+    <button type="button" class="th-opt" data-th="bank" onclick="applyTheme('bank')"><span class="th-sw"><i style="background:#1E36A8"></i><i style="background:#FF6B52"></i><i style="background:#E4EAFB"></i></span><span><span class="block font-bold text-slate-800">น้ำเงินธนาคาร + ส้มปะการัง</span><span class="block text-xs text-slate-500">โทนทันสมัย สไตล์แอปธนาคาร</span></span></button>
   </div>
 </div>
 
@@ -1277,7 +1282,7 @@ function closeTheme() { $('theme-sheet').classList.add('hidden'); }
 function applyTheme(t) {
   document.documentElement.setAttribute('data-theme', t);
   try { localStorage.setItem('rt_theme', t); } catch (e) {}
-  const m = document.querySelector('meta[name=theme-color]'); if (m) m.content = t === 'navy' ? '#2A3C76' : '#db2777';
+  const m = document.querySelector('meta[name=theme-color]'); if (m) m.content = { navy: '#2A3C76', bank: '#1E36A8' }[t] || '#db2777';
   closeTheme();
 }
 
